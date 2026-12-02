@@ -17,7 +17,7 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 
 ### DeepSeek 开源推理技术栈引入可行性分析（2026-12-02）
 
-**[阅读七页决策评审稿](docs/deepseek-inference-stack-adoption.md)**
+**[阅读八页决策评审稿](docs/deepseek-inference-stack-adoption.md)**
 
 ![DeepSeek 开源推理技术全景](assets/deepseek-inference-stack-adoption/architecture.svg)
 
@@ -25,7 +25,9 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 - 逐项比较 vLLM-Ascend 基础组件集成及核心性能特性，标注 Merged / Open / Draft；保留实际 PR 测试条件及数据边界。
 - KV Cache Pool 位于引擎与 3FS 之间；覆盖昇腾适配及生产功能缺口。[SVG 图表](assets/deepseek-inference-stack-adoption/README.md)。
 
-> V0.2：共七个逻辑页，无研发投入、技术风险和商业价值独立页；同条件性能仍待实测。
+- 新增第 8 页：自研推理芯片启示，覆盖 TileLang、硬件特化执行、计算通信融合、内存层级、动态 Runtime 与 Day 0 自动化。
+
+> V0.3：共八个逻辑页，保留原七页引入分析；同条件性能仍待实测。
 
 ### Phoenix vs Tutti：直通存储、KV Cache 与模型支持对比（2026-12-02）
 

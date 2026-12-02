@@ -1,6 +1,6 @@
 # DeepSeek 开源推理技术栈引入可行性分析
 
-> 2026-12-02 · V0.2 评审稿 · 7 个逻辑页，无独立附件。日期及 PR 状态为本次查询快照；未进行实机对照。
+> 2026-12-02 · V0.3 评审稿 · 8 个逻辑页，无独立附件。日期及 PR 状态为本次查询快照；未进行实机对照。
 
 ---
 
@@ -165,4 +165,69 @@
 
 适配需定义 Block Size、量化格式、SWA replay、版本 Hash、租户、淘汰、恢复、P→D 传输和异步流水；跨引擎或跨芯片不能默认 KV 直接共享。910C x86 Linux 5.10 灵衢既有 MemCache 地址窗口问题须单独验证（详见 [既有现场报告](ascend-kernel510-hccs-dram-address-mismatch-kv-offload-comparison.md)）；[运行时对比](mindie-motor-vs-llm-d-architecture-comparison-2026-11-27.md)；[客户端 KV 设计](client-owned-kv-cache-design.md)。
 
-> 证据边界：本次核对具体 commit 与 PR 元数据、描述及官方部署指南；尚未逐项验证完整 diff、发布包含关系及目标硬件实测。第 8–10 页已按要求移除。
+> 证据边界：本次核对具体 commit 与 PR 元数据、描述及官方部署指南；尚未逐项验证完整 diff、发布包含关系及目标硬件实测。原 V0.1 的第 8–10 页（引入研发投入、风险与商业价值）已移除；V0.3 新增自研芯片战略启示，不恢复原章节。
+
+---
+
+## 第 8 页｜DeepSeek 开源技术栈对自研推理芯片的启示
+
+**核心判断：推理芯片的竞争正在从峰值算力竞争走向模型、芯片、编译器、算子、通信与运行时的全栈协同竞争。上层接口通用化，底层执行路径专用化。** 以下为面向数据中心推理芯片的架构与研发建议，不是 DeepSeek 官方芯片规划，也不意味着所有推理框架必然硬件专有化。
+
+### 8.1 六项战略启示
+
+| 技术趋势 | DeepSeek 实践 | 自研芯片设计建议 |
+|---|---|---|
+| 推理框架特化 | DeepInfer 针对模型、硬件及负载优化 | 保留 vLLM/SGLang 生态接口，掌握模型与硬件特化执行路径；不能只以跑通通用引擎为目标 |
+| 算子开发 DSL 化 | TileLang、TileKernels、DeepGEMM、FlashMLA | 优先建设 TileLang 后端与高性能算子库，对齐主流算子 API；保留低层手写极限优化能力 |
+| 计算通信大融合 | MegaMoE、MegaGate、MegaMHC、DeepEP | 芯片支持矩阵、向量、DMA、通信协同流水，细粒度同步与设备侧通信；通信库作为一级研发项目 |
+| 数据移动中心化 | FP4/FP8 KV、稀疏 Attention、Indexer、Engram、YOCO、SWA | 平衡 HBM、片上 SRAM、Host DRAM、互联带宽与矩阵/向量算力；优化随机访存、远端寻址和低精度布局 |
+| 动态编译与运行时 | JIT、Device Graph、异步调度、DSpark | 动态 Shape、图捕获及参数更新、设备侧控制、可变长度验证、状态回滚和低开销执行 |
+| 自动化模型适配 | 由模型结构驱动算子、并行与执行优化 | 建设 Agent 驱动的 Day 0 适配、算子生成、AutoTune、MHE 配置发布及正确性回归体系（研发建议，非 DeepInfer 已具备的自进化能力） |
+
+![自研推理芯片的软件分层与算子开发体系](../assets/deepseek-inference-stack-adoption/chip-software-stack.svg)
+
+### 8.2 芯片与编译器协同设计
+
+TileLang 建议作为高性能算子主要开发入口之一，而非唯一入口。流片前启动后端研发，利用模拟器和典型算子验证 ISA 的可编程性、资源约束和性能。
+
+| 编译器与 Runtime 能力 | 芯片设计对应要求 |
+|---|---|
+| Target / ISA / Intrinsic | 矩阵、向量、量化、搬运、同步与通信指令；支持特殊指令的显式表达 |
+| Memory Scope / Layout / Tiling | Register、SRAM、HBM、远端内存的布局、资源容量、bank 冲突及核间映射 |
+| Pipeline / Synchronization | 异步 DMA、Double Buffer、Multi-stage Pipeline、细粒度 Event/Barrier、计算与通信重叠 |
+| JIT / AutoTune / AutoFusion | 动态 Shape、硬件特化、Tiling 搜索、跨算子融合和可控 fallback |
+| Device Graph / Dynamic Execution | 图捕获、参数更新、设备侧控制、可变长度投机验证、状态提交/回滚 |
+| 通信库 | AllReduce/AllGather/ReduceScatter/AllToAll；MoE Dispatch/Combine、KV Transfer、专家迁移；设备侧异步通信、对称内存、远端读写、完成通知及拓扑感知 |
+
+![MegaMoE 计算通信融合与数据移动](../assets/deepseek-inference-stack-adoption/chip-fusion.svg)
+
+硬件设计不能将矩阵、向量、通信三个子系统仅通过 Host 串行串联。片上流水与融合可减少不必要的 HBM 中间读写、kernel launch 和全局同步，但不意味着完全消除 HBM 缓冲。
+
+| 模型技术 | 主要硬件压力 | 优先优化方向 |
+|---|---|---|
+| MoE / Wide-EP | 权重带宽、All-to-All、负载不均 | 低延迟互联、设备侧 dispatch/combine、分层拓扑与计算重叠 |
+| MLA / 稀疏 Attention / Indexer | 非连续 KV 读取、打分及 TopK | Gather、灵活布局、矩阵与向量协同 |
+| Engram | 随机查表、容量及延迟 | Host DRAM 扩展、远端细粒度读取、异步预取 |
+| YOCO / SWA | 跨层 KV 复用、环形缓存 | 状态管理、低开销小块访存与恢复 |
+| DSpark | 多 Token 动态验证 | 可变长度执行、设备侧采样与回滚 |
+| FP4 / FP8 | 量化、Scale、数据布局 | 原生低精度计算、动态量化及多粒度 Scale |
+
+设计目标从峰值 FLOPS 转向 **SLO Goodput / W、SLO Goodput / TCO**，同时观察 TTFT、TPOT、HBM 实效带宽、片上带宽、互联 tail latency、Host 内存延迟和性能随并发/上下文的变化。Prefill 与 Decode 分开建模，最终以实际 Agent、长上下文、MoE 与推测解码负载验收。
+
+### 8.3 软件建设与 Day 0 适配
+
+![模型适配与性能自优化闭环](../assets/deepseek-inference-stack-adoption/chip-day0-loop.svg)
+
+建议按三层开发：PyTorch/通用图编译覆盖功能及 fallback；TileLang DSL 承担大多数高性能算子；低层 C++/Intrinsic/ISA 优化难以表达的通信原语与融合热点。参考资源配比（非官方数据）：通用算子 20%、TileLang 60%、手写优化 20%，实际随编译器成熟度调整。
+
+软件研发资源规划示例（不含硬件、固件及企业交付）：算子及融合 25%、编译器及 TileLang 20%、推理引擎 15%、Runtime/驱动 15%、通信库 10%、测试及性能工具 10%、模型适配及 Agent 5%。[原始数据](../assets/deepseek-inference-stack-adoption/chip-resource-allocation.csv)；不是实测人力或已批准预算。算子、编译器、推理引擎合计 60%，通信与 Runtime 合计 25%。
+
+| 阶段 | 核心验收 |
+|---|---|
+| 流片前 | ISA 模拟器、TileLang 后端、Roofline/通信模型，跑通 GEMM、稀疏 Attention、MoE dispatch/combine、TopK、Engram 微基准 |
+| 首次硬件验证 | 对照模拟结果，跑通低精度、异步 DMA、远端访问、图执行、计算通信融合与模型正确性 |
+| 模型 Day 0 | 从模型配置提取算子需求，自动生成/搜索与调优；固定 MHE、权重、精度、KV ABI，正确性与 SLO 回归后发布 |
+
+**结论：** 不把 DeepInfer 直接移植作为芯片架构设计的唯一目标，而应吸收其全栈协同优化方法。采用可扩展的 TileLang/底层算子体系、推理专用通信、动态 Runtime 与模型特化执行路径，并以真实业务 Goodput 和能效反向指导硬件资源配置。
+
+参考：[DeepInfer README](https://github.com/deepseek-ai/DeepInfer/blob/main/README.md)、[生产部署 Q&A](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md)、[TileLang](https://github.com/tile-ai/tilelang)、[TileLang-Ascend](https://github.com/tile-ai/tilelang-ascend)、[DeepGEMM-Ascend](https://github.com/deepseek-ai/DeepGEMM-Ascend)、[DeepEP-Ascend](https://github.com/deepseek-ai/DeepEP-Ascend)、[vLLM-Ascend TileLang 基础设施 PR #23525](https://github.com/vllm-project/vllm-ascend/pull/23525)。第 8 页为架构推导和规划建议，具体芯片规格、性能目标、软件人力需根据产品定位及模拟/实机证据校准。

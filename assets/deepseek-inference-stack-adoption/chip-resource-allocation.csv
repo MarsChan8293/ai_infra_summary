@@ -1,0 +1,11 @@
+scope,category,suggested_share_pct
+operator,通用算子及图编译,20
+operator,TileLang DSL,60
+operator,底层手写优化,20
+software,算子及融合优化,25
+software,编译器及 TileLang,20
+software,推理引擎,15
+software,Runtime及驱动,15
+software,通信库,10
+software,测试及性能工具,10
+software,模型适配及Agent,5
