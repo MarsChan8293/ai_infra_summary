@@ -1,104 +1,131 @@
 # DeepSeek 开源推理技术栈引入可行性分析
 
-> 2026-12-02 · V0.1 评审稿 · 共十页逻辑章节，无单独附件。面向昇腾推理产品研发立项。Markdown 非固定纸张排版；本文结论以可公开获得的代码为边界，未进行目标设备实测。
-
-## 第 1 页｜决策结论
-
-**建议批准小范围技术验证；暂不批准正式生产引入。** 最终 Go / No-Go 取决于可复现的增量性能、目标硬件覆盖、生产能力补齐成本及优势持续时间。评估对象为 DeepSeek 整体开源推理技术栈，而非单一引擎。
-
-| 决策维度 | 当前判断 | 决策权重（建议） |
-|---|---|---:|
-| 实际性能收益 | 官方已有生产与离线基准；同条件对照缺失 | 30% |
-| 技术优势及持续性 | 全栈协同有潜力，需扣除现有组件收益 | 15% |
-| 硬件及模型覆盖 | 950 ARM、SM100 官方范围；其他待验证 | 15% |
-| 工程及研发成本 | 完整服务存在缺口 | 15% |
-| 自主维护及生态 | 多仓版本、核心人才、上游依赖待核实 | 10% |
-| 商业价值及 ROI | 缺少客户负载、卡数与 TCO 数据 | 15% |
-
-建议首期验证 40–75 人天（编译、性能复现、源码分析三项，非日历工期）；不预先承诺正式引入。建议以 SLO 下单卡 Goodput 提升 30% 为初始商业评估门槛，而非行业标准。硬件不可稳定运行、正确性不通过、依赖无法合法交付、核心缺口无法在预算内补齐任一项均构成 No-Go。评分待验证，不填虚构分数。
+> 2026-12-02 · V0.2 评审稿 · 7 个逻辑页，无独立附件。日期及 PR 状态为本次查询快照；未进行实机对照。
 
 ---
 
-## 第 2 页｜开源历程与本次新增
+## 第 1 页｜决策结论
 
-| 阶段 | 技术资产 | 评估意义 |
+**建议启动小范围技术验证，暂不正式生产引入。** 评估对象为 DeepSeek 整体开源推理技术栈，而非单一引擎。
+
+| 判断维度 | 当前结论 |
+|---|---|
+| 开源完整性 | 从模型、算子、通信、编译器到引擎已形成协同体系，但完整 KV Cache、VE/PD 分离服务、DP 负载均衡仍未完整开源 |
+| 引入必要性 | vLLM-Ascend 已合入 SWA bounded replay、DSpark adaptive verification、A5 TileLang；DeepGEMM-Ascend 的 MegaMoE、MegaGate、MegaMHC 已有直接集成 PR，尚未合入 |
+| 性能收益 | DeepSeek 有公开生产与离线数据，但缺少与 vLLM-Ascend 同硬件、同精度、同 SLO 的直接对照 |
+| 产品覆盖 | 官方 DeepInfer 支持 950 ARM Host、SM100；950PR 4/8 卡与 910B/C 不能直接外推 |
+| 工程缺口 | 重点验证 KV Pool、PD、路由、可观测性、故障恢复和离线交付 |
+
+**决定是否引入的关键：** 扣除 vLLM-Ascend 已经具备或正在集成的技术后，DeepInfer 剩余的引擎级性能优势是否足够大，且能在目标硬件上复现。尚无足够实测证据作正式 Go / No-Go 决策。
+
+---
+
+## 第 2 页｜开源历程（2026 年 10 月起）
+
+日期以 GitHub commit/merge 时间为依据；README 自述更新日期与实际仓库提交日期单列。9 月及以前组件只作为既有基础，不展开历史。
+
+| 日期 | 开源事件 | 具体内容及证据 |
 |---|---|---|
-| 2025 年基础设施开源 | DeepGEMM、DeepEP、FlashMLA、3FS | 计算、通信、Attention、存储 |
-| 后续昇腾生态适配 | TileLang、昇腾计算/通信及融合算子 | 新一代 NPU 全栈优化；各项目首次发布时间待逐仓锁定 |
-| DeepInfer 与 Recipe 开源 | 生产引擎的离线可用核心、协议转换 | 从基础组件扩展至模型运行时与协议层 |
-| 2026-11-28 官方 README 公告 | 950DT fused attention、Mega Gate、Mega-MHC、FP8 einsum output、原生 DeepSelect、确定性推理；UDMA EPLB、hugepages；图捕获采样验证与调度优化 | 重点审计 NPU 执行路径及可复现性 |
+| 10-14 | DeepGEMM-Ascend 10 月公开版 | Public Release 2026/10，[418cc3c4](https://github.com/deepseek-ai/DeepGEMM-Ascend/commit/418cc3c4)；[PR #12](https://github.com/deepseek-ai/DeepGEMM-Ascend/pull/12) |
+| 10-14 | TileKernels v2.1.0 | [4d5ad0f5](https://github.com/deepseek-ai/TileKernels/commit/4d5ad0f5)；[PR #38](https://github.com/deepseek-ai/TileKernels/pull/38) |
+| 10-19 | DeepSeek Recipe v0.2.0 | [93b0fd22](https://github.com/deepseek-ai/deepseek-recipe/commit/93b0fd22)；原仓库 9 月已有提交，非首次建仓 |
+| 10-20 | DeepInfer 首次公开提交 | [d585e6542c0571176272d703f03c4807ae901284](https://github.com/deepseek-ai/DeepInfer/commit/d585e6542c0571176272d703f03c4807ae901284)；支持 V4.1 Flash 离线推理 |
+| 10-20 | 生产部署架构 Q&A | [774ce244b87cc0eb8d4b94ab9f5de2ab22049f01](https://github.com/deepseek-ai/DeepInfer/commit/774ce244b87cc0eb8d4b94ab9f5de2ab22049f01)；介绍 E/P/D、Wide-EP、KV 存储和负载均衡设计 |
+| 10-21 | DeepEP 依赖修订 | [9bd9cf24](https://github.com/deepseek-ai/DeepInfer/commit/9bd9cf24)；更新 DeepEP 依赖及构建路径 |
+| 11-03 | Q&A v0.2 | [a679bb86](https://github.com/deepseek-ai/DeepInfer/commit/a679bb86)；更新部署技术说明 |
+| 11-26 | DeepGEMM-Ascend 11 月公开版 | [2575154f](https://github.com/deepseek-ai/DeepGEMM-Ascend/commit/2575154f)；[PR #35](https://github.com/deepseek-ai/DeepGEMM-Ascend/pull/35) |
+| 11-26 | FlashMLA 昇腾优化 | 融合 norm/RoPE/attention/RoPE/cast、head128、稀疏算子优化；[PR #255](https://github.com/deepseek-ai/FlashMLA/pull/255) |
+| 11-26 | DeepSelect 昇腾 FP32 TopK | [PR #37](https://github.com/deepseek-ai/DeepSelect/pull/37)，[e90f1130](https://github.com/deepseek-ai/DeepSelect/commit/e90f1130) |
+| 11-27 | DeepEP-Ascend v1.1 | [PR #32](https://github.com/deepseek-ai/DeepEP-Ascend/pull/32)，[a161447b](https://github.com/deepseek-ai/DeepEP-Ascend/commit/a161447b) |
+| 11-27 | TileKernels v2.2.0 | [PR #51](https://github.com/deepseek-ai/TileKernels/pull/51)，[9121bb91](https://github.com/deepseek-ai/TileKernels/commit/9121bb91) |
+| 11-28 | DeepInfer README 标记性能更新 | 950DT fused attention、Mega Gate、Mega-MHC、FP8 einsum output、原生 DeepSelect、确定性推理、UDMA EPLB、hugepages、图捕获与异步优化；见 [DeepInfer README](https://github.com/deepseek-ai/DeepInfer/blob/main/README.md) |
+| 12-01 | DeepInfer 生产级代码更新实际提交 | [70081482](https://github.com/deepseek-ai/DeepInfer/commit/70081482)，inference runtime、dependencies、docs。与 11-28 README 新闻日期区别对待 |
+| 12-02 | NPU 初始化修复 | [68f0edbe](https://github.com/deepseek-ai/DeepInfer/commit/68f0edbe)，初始化期间禁用 NPU task queue |
 
-此前讨论以 12 月 1 日为传播/关注时间，本次以官方 README 标记的 **11 月 28 日** 为更新日期；不将所有历史组件算成本次首次开源。DeepInfer 官方说明原本主要构建于 vLLM，并受 SGLang、TensorRT-LLM 启发；后续模型推理代码计划继续公开（上游声明，不是交付保证）。
-
-来源：[DeepInfer README](https://github.com/deepseek-ai/DeepInfer/blob/main/README.md)、[部署 Q&A](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md)、[DeepSeek GitHub](https://github.com/deepseek-ai)。
+**本轮开源的重点：** 10 月公开引擎与协议，11 月更新基础库，12 月 1 日更新引擎、依赖及文档，形成新一轮昇腾全栈协同优化；完整生产服务仍未随之开源。
 
 ---
 
 ## 第 3 页｜整体开源架构
 
-![DeepSeek 开源推理技术栈，缓存管理位于引擎与存储之间](../assets/deepseek-inference-stack-adoption/architecture.svg)
+![DeepSeek 开源推理技术栈：模型、协议、分布式服务、推理引擎、并列计算与缓存路径](../assets/deepseek-inference-stack-adoption/architecture.svg)
 
-| 层级 | 开源与生产边界 |
-|---|---|
-| 模型与协议 | V4.1 Flash 权重、Recipe 编解码；完整入口服务不随引擎发布 |
-| 分布式服务 | VE/P/D 编排、DP 副本负载均衡完整服务未提供；引擎所需多数基础功能已实现 |
-| 推理引擎 | DeepInfer 离线推理、DP/CP、EP/EPLB、DSpark、SWA replay、异步调度、结构化输出 |
-| 基础计算 | DeepGEMM、DeepEP、FlashMLA、DeepSelect、TileKernels、TileLang 及相应昇腾路径 |
-| KV Cache Pool | 完整生产缓存管理系统未公开，需实现数据、元数据、生命周期与传输 |
-| 存储 | 3FS 已开源，不等于完整 KV Pool；生产 Block KV→3FS，SWA→本地 Host DRAM，活跃 KV→HBM |
-
-官方生产系统采用 E/P/D 分离，P 使用 EP2–8 / DP2–8，D 使用 EP64–128 / DP64–128；推荐高效部署单元为 64 张 P + 64 张 D，1P+1D 可部署但不代表性能等价。生产架构不等同公开代码的可部署形态。
-
-来源：[部署 Q&A](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md)。
-
----
-
-## 第 4 页｜基础软件组件与 vLLM-Ascend 集成情况
-
-状态：直接集成须有依赖、调用链及已合入版本证据；部分集成须明确覆盖的算子；等效实现不等于复用原库；待核实不等于不存在。以下 vLLM-Ascend 细项为历史讨论的**初步判断**，本次只读取其官方 README，未完成调用链和 PR 审计，不应作为正式支持声明。
-
-| 组件 / 仓库 | 技术定位 | 开源状态 | 昇腾相关 LOC | vLLM-Ascend 集成情况（初判） |
-|---|---|---|---:|---|
-| [DeepInfer](https://github.com/deepseek-ai/DeepInfer) | 引擎、调度、执行 | 已开源离线核心 | 待统计 | 独立引擎；技术同源不等于直接集成 |
-| [DeepSeek Recipe](https://github.com/deepseek-ai/deepseek-recipe) | Rust 协议、Tokenizer、流式解析 | 已开源 | 待统计 | 有等效协议能力；Recipe 直接调用待核实 |
-| [DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) / Ascend 路径 | GEMM、Grouped GEMM、MegaMoE | 官方引擎列为依赖 | 待统计 | CANN GEMM/GMM/MegaMoE 等效路径；原库直接集成待核实 |
-| [DeepEP](https://github.com/deepseek-ai/DeepEP) / Ascend 路径 | EP Dispatch/Combine | 同上 | 待统计 | HCCL/MC2/Fused MC2 等效路径；直接集成待核实 |
-| [FlashMLA](https://github.com/deepseek-ai/FlashMLA) | 稀疏 Attention | 同上 | 待统计 | 有同类融合 Attention 能力；直接集成待核实 |
-| [DeepSelect](https://github.com/deepseek-ai/DeepSelect) | TopK、Indexer | 同上 | 待统计 | 同类 Indexer/TopK；原生 DeepSelect NPU 路径待核实 |
-| [TileKernels](https://github.com/deepseek-ai/TileKernels) | 融合计算、量化 | 同上 | 待统计 | 自定义融合算子等效；原库复用待核实 |
-| TileLang / Ascend 后端 | 算子 DSL、编译器 | 引擎公开 TileLang kernels | 待统计 | 有接入机制的历史线索；实际后端、调用和版本待核实 |
-| KV Cache Pool | 跨实例缓存管理 | 完整系统未公开 | — | Mooncake 等生态方案；具体模型及硬件 ABI 待验 |
-| [3FS](https://github.com/deepseek-ai/3FS) | 分布式文件系统 | 已开源 | 待统计 | 二级存储集成历史线索；合入状态待核实 |
-
-**审计任务：** 固定双方 release/commit，检查 build.sh、依赖锁、submodule、import、算子注册、profile 调用链；记录 PR 状态（RFC/Draft/Merged/Released）、硬件、精度和 E2E 证据。LOC 统计排除生成文件、测试与 NVIDIA 专属路径，区分共用、昇腾专属、第三方依赖及需内部维护代码；不得用总行数代替研发难度。
-
-来源：[DeepInfer README](https://github.com/deepseek-ai/DeepInfer/blob/main/README.md)、[vLLM-Ascend 仓库](https://github.com/vllm-project/vllm-ascend)、[官方文档](https://docs.vllm.ai/projects/ascend/en/latest/)、[上游集成 PR 检索入口](https://github.com/vllm-project/vllm-ascend/pulls)。独立 Ascend 仓库的归属和实际版本需在依赖锁中确认。
-
----
-
-## 第 5 页｜性能收益及核心技术归因
-
-| 官方披露 | 数据及边界 |
-|---|---|
-| 950DT-PC16 UBL128 单加速器小时收入 | US$17.6，按官方闲时售价折算；不是利润或客户可直接实现的收入 |
-| SM100 单加速器小时收入 | US$47.5；不同硬件、非同条件引擎对比 |
-| 离线基准 | 950：P8/D64；SM100：P4/D64；各配置在单 scale-up domain |
-| 动态 DSpark 验证 | Open-PerfectBlend、EP64/DP64，约 60 seq/rank 时估算吞吐 +5.4%（不是全栈收益） |
-| 生产负载均衡 | 官方称达到理想均衡离线基准约 80% |
-| 公开算子与内部版本 | 官方称端到端最多约 5% 差异；不能外推至完整开源服务复现率 |
-
-[官方 Prefill Pareto](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/images/prefill_pareto_ascend.png) · [官方 Decode Pareto](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/images/decode_pareto_ascend.png) · [Q&A](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md)。此前对话的 98K 输入、277ms P50 TTFT、138 tokens/s 等线上数字本次未在已读原文中逐项核实，暂不作为决策数据。
-
-![性能收益归因](../assets/deepseek-inference-stack-adoption/performance-attribution.svg)
-
-| 对比指标 | vLLM-Ascend | DeepInfer |
+| 层级 | 已公开 | 未完整公开 / 边界 |
 |---|---|---|
-| Prefill/Decode 单卡吞吐 | 待实测 | 待实测 |
-| 单流速度、P50/P99 TTFT/TPOT | 待实测 | 待实测 |
-| 64K/128K 最大并发、HBM/Host 占用 | 待实测 | 待实测 |
-| SLO 下单卡 Goodput、每百万 Token TCO | 待实测 | 待实测 |
+| 模型及协议 | V4.1 Flash、Recipe | 完整 API 服务、鉴权及运营 |
+| 分布式服务 | 引擎具备多数 VE/PD 所需基础能力 | VE/P/D 编排、请求路由、DP 副本负载均衡 |
+| 推理引擎 | DeepInfer 离线核心，DP/CP、EP/EPLB、DSpark、SWA、异步调度 | 完整在线服务 |
+| 计算与通信 | DeepGEMM-Ascend、DeepEP-Ascend、FlashMLA、DeepSelect、TileKernels、TileLang | 具体硬件及算子适用范围 |
+| KV Cache Pool | 引擎本地 KV 管理；公开生产设计 | 完整 kvcache-store、索引目录、跨机复用、传输与生命周期 |
+| 存储资源 | 3FS 已开源 | 3FS 不等于完整 KV Pool；Block KV→3FS，SWA→Host DRAM，活跃 KV→HBM |
 
-同权重、量化、KV 精度、硬件拓扑及卡数；1K/8K/32K/64K/128K/256K 输入，输出约 1K，并发 1–512 按容量选取；缓存命中 0/50/90%，真实 Agent 多轮、突发及长短混合负载。分别测试 DSpark、Wide-EP、MegaMoE、EPLB、SWA replay、异步调度及计算通信重叠；区分可开关特性与无法单独消融的架构差异。
+官方生产 E/P/D 分离：P EP2–8 / DP2–8，D EP64–128 / DP64–128；推荐高效部署单元 64 张 P + 64 张 D。1P1D 可部署不代表相同性能。图为逻辑分层，非源码调用图；活跃 HBM 不必经过远端缓存池。来源：[DeepInfer README](https://github.com/deepseek-ai/DeepInfer/blob/main/README.md)、[DeepInfer 部署 Q&A](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md)。
+
+---
+
+## 第 4 页｜基础软件组件与 vLLM-Ascend 集成证据
+
+截至 2026-12-02。**Merged** 指已合入对应分支（不等于已随正式 Release 发布）；**Open / Draft** 指开发中；等效指实现类似功能而不是调用 DeepSeek 原库。以下 PR 的标题、状态、描述已逐项读取；尚未逐个审计完整 diff 或所有依赖锁。
+
+| DeepSeek 基础组件 | 功能 | vLLM-Ascend 集成情况 | 具体 PR / Issue 证据 |
+|---|---|---|---|
+| [DeepGEMM-Ascend](https://github.com/deepseek-ai/DeepGEMM-Ascend) | GEMM、MegaMoE、MegaMHC、MegaGate | **直接集成开发中**；A5 原生库及 JIT headers；已有 CANN MegaMoE 等效路径 | [#20299](https://github.com/vllm-project/vllm-ascend/pull/20299) Open 10-30：mode 3；[#24151](https://github.com/vllm-project/vllm-ascend/pull/24151) Open 12-01：v0.1.6 + MegaMHC；[#24148](https://github.com/vllm-project/vllm-ascend/pull/24148) Draft 12-01：新版 MegaMoE/MegaGate；[#23450](https://github.com/vllm-project/vllm-ascend/pull/23450) Open：动态 EPLB；[#24290](https://github.com/vllm-project/vllm-ascend/pull/24290) Open：CANN 路径 |
+| [DeepEP-Ascend](https://github.com/deepseek-ai/DeepEP-Ascend) | MoE dispatch/combine | **直接集成实验中**；HT 单机 eager TP1/DP8/EP8，默认关闭；HCCL/MC2 为既有等效通信 | [Issue #8550](https://github.com/vllm-project/vllm-ascend/issues/8550)；[#21178](https://github.com/vllm-project/vllm-ascend/pull/21178) Draft 11-06，不等于 Wide-EP 低延迟后端已具备 |
+| [FlashMLA](https://github.com/deepseek-ai/FlashMLA) | Attention / sparse kernels | 有同名后端及原生算子；DeepSeek 11-26 新融合库直接依赖尚未证实 | [#23913](https://github.com/vllm-project/vllm-ascend/pull/23913) Draft 后端拆分；[#23594](https://github.com/vllm-project/vllm-ascend/pull/23594) Open A3 BF16 dense MLA（Bailing V3，非 V4.1 稀疏）；[#24028](https://github.com/vllm-project/vllm-ascend/pull/24028) Open 950DT CATLASS FP8 sparse 等效后端；[#23046](https://github.com/vllm-project/vllm-ascend/pull/23046) Open A5 C8 KV NZ 布局 |
+| [DeepSelect](https://github.com/deepseek-ai/DeepSelect) | Indexer / TopK | 原生 DeepSelect 直接集成未查到；存在等效 Indexer/TopK 路径 | [#22328](https://github.com/vllm-project/vllm-ascend/pull/22328) Open TopK 长度优化；[#21625](https://github.com/vllm-project/vllm-ascend/pull/21625) Open Indexer K 写入融合；两者不是 DeepSelect 集成 PR |
+| [TileKernels](https://github.com/deepseek-ai/TileKernels) | mHC、量化、融合算子 | 未查到直接依赖 PR；存在自研 Ascend C/Triton 等效融合 | [#23403](https://github.com/vllm-project/vllm-ascend/pull/23403) Open A2/A3 HcPostPreNorm；[#22142](https://github.com/vllm-project/vllm-ascend/pull/22142) Open mHC 边界融合；[#24163](https://github.com/vllm-project/vllm-ascend/pull/24163) Open A3 post-attention HC |
+| [TileLang-Ascend](https://github.com/tile-ai/tilelang-ascend) | DSL、JIT、算子编译 | **基础设施已合入**，950PR/950DT，锁定 wheel、JIT、ACL Graph 检查；不代表 TileKernels 全库迁移 | [#23525](https://github.com/vllm-project/vllm-ascend/pull/23525) Merged 12-01；[#24281](https://github.com/vllm-project/vllm-ascend/pull/24281) Draft 文档/CI；[#23966](https://github.com/vllm-project/vllm-ascend/pull/23966) Open A3 RecoverSSM（Qwen，非 V4.1） |
+| [DeepSeek Recipe](https://github.com/deepseek-ai/deepseek-recipe) | Token 编解码、API 协议 | vLLM 有协议与 tokenizer 功能；未找到 Recipe 原库直接调用证据 | [#22234](https://github.com/vllm-project/vllm-ascend/pull/22234) Draft 为部署 recipe overlay，**并非** deepseek-recipe 库集成；[V4.1 Flash 部署指南](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md) |
+| KV Cache Pool | 跨实例缓存、PD 传输 | Mooncake 等生态已提供配置；具体混合 KV / offload 在演进 | [V4.1 Flash 部署指南](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md)；[#22886](https://github.com/vllm-project/vllm-ascend/pull/22886) Draft V4 Flash layerwise offload；[#20488](https://github.com/vllm-project/vllm-ascend/pull/20488) Open MooncakeHybrid 接收异常处理 |
+| [3FS](https://github.com/deepseek-ai/3FS) | 分布式文件系统 | 多级缓存框架已合入；不等于 V4.1 生产 3FS KV Store 直接集成 | [#10575](https://github.com/vllm-project/vllm-ascend/pull/10575) Merged 09-08 DRAM/SSD 多级框架；3FS 生产集成及 V4.1 路径待确认 |
+
+**结论：** DeepGEMM-Ascend 的直接集成已从概念变为明确 PR；TileLang 基础设施已进入 main；不能将 FlashMLA 同名后端、TopK 或 mHC 等效优化误判为 DeepSeek 原库已直接集成。LOC 和依赖锁统计仍待补充，不能用仓库总行数替代维护工作量。
+
+---
+
+## 第 5 页｜性能收益及核心技术归因（DeepInfer vs vLLM-Ascend）
+
+### 5.1 同类核心特性对照
+
+| 核心特性 | DeepInfer | vLLM-Ascend（证据与状态） | 增量价值判断 / 验证指标 |
+|---|---|---|---|
+| MegaMoE | 原厂 fused dispatch + expert compute + combine，11 月库优化 | CANN MegaMoE 等效路径；DeepGEMM 直接集成 [#20299](https://github.com/vllm-project/vllm-ascend/pull/20299) Open / [#24148](https://github.com/vllm-project/vllm-ascend/pull/24148) Draft | 已有替代；比较 EP8/64、不同 batch 的单步延迟、HBM/通信 |
+| MegaGate | 950DT 融合 Gate，减少中间数据搬运 | [#24148](https://github.com/vllm-project/vllm-ascend/pull/24148) Draft，MXFP8 对称缓冲与 zero-copy routing | 原厂领先窗口存在，待 PR 合入后实测 |
+| MegaMHC | 950DT 融合 mHC 边界，支持 FP8 路径 | [#24151](https://github.com/vllm-project/vllm-ascend/pull/24151) Open 直接库集成 BF16；[#23403](https://github.com/vllm-project/vllm-ascend/pull/23403) Open A2/A3 Ascend C 等效融合 | 需对比 BF16/FP8 handoff、kernel launch 与 GM 流量 |
+| DeepEP / Wide-EP | D EP64–128；大规模通信优化 | [#21178](https://github.com/vllm-project/vllm-ascend/pull/21178) Draft HT eager DP8/EP8；既有 HCCL/MC2；非同规模验证 | EP64/128 下 all-to-all tail、通信计算重叠及有效吞吐 |
+| 动态 EPLB | 热专家冗余、950DT UDMA expert shuffle | 原有 EPLB；[#23450](https://github.com/vllm-project/vllm-ascend/pull/23450) Open 对接 DeepGEMM 模式 | 比较热点、迁移耗时、精度及稳定性；非必然正收益 |
+| 融合 Attention / FP8 einsum | 11-28 更新 fused attention、FP8 output | [#24028](https://github.com/vllm-project/vllm-ascend/pull/24028) Open CATLASS FP8 sparse；[#21259](https://github.com/vllm-project/vllm-ascend/pull/21259) Open 图内 metadata；直接融合等价性待核实 | 长上下文 kernel、TTFT、TPOT、精度、缓存精度 |
+| Indexer / DeepSelect | 原生 NPU FP32 TopK | [#22328](https://github.com/vllm-project/vllm-ascend/pull/22328) Open TopK 长度优化；[#21625](https://github.com/vllm-project/vllm-ascend/pull/21625) Open Indexer K 发布融合 | 比较 indexer TopK p99、稀疏选择正确性；直接集成仍未证实 |
+| SWA bounded replay | 有界后缀重放，默认保留约 140 tokens | [#20210](https://github.com/vllm-project/vllm-ascend/pull/20210) Merged 10-29 MRV2 PCP+DP；[#20266](https://github.com/vllm-project/vllm-ascend/pull/20266) Open SP；[#24205](https://github.com/vllm-project/vllm-ascend/pull/24205) Open PCP 尾部均衡 | **基础能力已具备**；比较长前缀命中时 TTFT 和尾延迟 |
+| DSpark confidence / variable verification | 置信度驱动动态验证，默认最大 draft 5 | [#21137](https://github.com/vllm-project/vllm-ascend/pull/21137) Merged 11-19 MRV2 adaptive verification；[#22261](https://github.com/vllm-project/vllm-ascend/pull/22261) Open PCP 扩展；[#21937](https://github.com/vllm-project/vllm-ascend/pull/21937) Open budget 调整 | **基础能力已具备**；对比 accept length、verified tokens、图模式收益 |
+| 异步调度 / device graph | CPU schedule/postprocess 与设备重叠，图捕获采样/验证 | [V4.1 Flash 部署指南](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md) 提供 async scheduling 和 FULL_DECODE_ONLY；[#21259](https://github.com/vllm-project/vllm-ascend/pull/21259) Open metadata 图捕获 | 比较设备空泡、D2H 同步、请求取消及多流竞争 |
+| Batch invariant / 确定性采样 | 官方支持 batch-invariant；固定 seed、关闭动态 MTP 路径 | [#21736](https://github.com/vllm-project/vllm-ascend/pull/21736) Draft CI；[#21494](https://github.com/vllm-project/vllm-ascend/pull/21494) Open SFA batch invariant 边界修复；V4.1 全路径逐位一致待测 | 同输入跨 Batch、KV 恢复与采样输出正确性 |
+| Engram | 官方 Q&A：NPU 当前不支持 CPU offload | [#23117](https://github.com/vllm-project/vllm-ascend/pull/23117) Open MemFabric Host DRAM 跨机；[#22528](https://github.com/vllm-project/vllm-ascend/pull/22528) Open，RC 分支 A5 MXFP8 本地共享 | 普通服务器容量可能是现有生态优势；查 HBM、Host DRAM、查表延迟 |
+| KV / PD / 路由 | 引擎核心公开，完整生产组件未提供 | [V4.1 Flash 部署指南](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md) 有 Mooncake PD 配置；[#23034](https://github.com/vllm-project/vllm-ascend/pull/23034) Open V4.1 HiSparse selective offload | 服务级工程差异，不计作单引擎 kernel 收益 |
+
+### 5.2 已公开的具体性能证据（不能跨硬件直接比较）
+
+| 来源 | 测试条件 | 数据 | 解释 |
+|---|---|---|---|
+| DeepInfer [DeepInfer 部署 Q&A](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md) | EP64/DP64，Open-PerfectBlend；60 seq/rank | 动态验证较 fixed-5 估算 +5.4%（72 seq/rank +6.7%） | 局部 DSpark 优化，非两引擎差值 |
+| vLLM-Ascend [#21137](https://github.com/vllm-project/vllm-ascend/pull/21137) | A3 TP4/DP4+EP，PD-mix，Sonnet，C10；三轮 | Eager adaptive 275–279 tok/s，固定验证 252–254 tok/s；Graph adaptive 246–249 tok/s，固定 259–260 tok/s | Eager 有收益，Graph 在此 PR 测试中反而下降；不能只看支持状态 |
+| vLLM-Ascend [#20299](https://github.com/vllm-project/vllm-ascend/pull/20299) | r148，950 8P+8D，TP1/EP8，C32，13 in/32 out | 1,077.45 output tok/s（动态 EPLB 关闭） | PR 实验，不是生产长上下文基准 |
+| vLLM-Ascend [#23450](https://github.com/vllm-project/vllm-ascend/pull/23450) | 同上述短请求测试，开启动态 EPLB | 995.72 output tok/s；首次测试 pinned host allocation 异常，重启 P 后完成 | EPLB 在该场景未带来吞吐提升；需更真实的热点负载 |
+| DeepInfer README | Ascend 950 P8/D64，SM100 P4/D64；单 scale-up domain | [Prefill Pareto](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/images/prefill_pareto_ascend.png) / [Decode Pareto](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/images/decode_pareto_ascend.png) | 官方离线基准，缺少同条件 vLLM-Ascend 曲线 |
+| DeepInfer [DeepInfer 部署 Q&A](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md) | 950DT-PC16 UBL128，官方闲时价格 | US$17.6 / accelerator-hour（SM100 US$47.5） | 收入折算，不是利润或引擎直接对比 |
+
+![核心技术归因与集成状态](../assets/deepseek-inference-stack-adoption/performance-attribution.svg)
+
+### 5.3 需要补齐的直接对比
+
+| 指标 | vLLM-Ascend | DeepInfer | 控制变量 |
+|---|---|---|---|
+| Prefill throughput、P50/P99 TTFT | 待测 | 待测 | 同卡数、权重、精度、缓存命中率 |
+| Decode per-card throughput、TPOT | 待测 | 待测 | 同 EP 拓扑、并发、draft 策略 |
+| 64K/128K 最大并发、HBM/Host | 待测 | 待测 | 同 KV 精度及 Engram 驻留策略 |
+| SLO Goodput、百万 Token 成本 | 待测 | 待测 | 同业务到达分布与服务质量 |
+
+测试建议覆盖输入 1K/8K/32K/64K/128K/256K，输出约 1K，按容量选择并发，命中率 0/50/90%，真实 Agent 与长短请求混合。重点进行特性开关消融、profile 归因；官方离线数据不外推实际客户收益。**核心结论：** SWA、DSpark、TileLang 已具备明确集成证据，Mega 系列原生库正在追赶；需重点量化原生 Attention、Wide-EP 通信、全栈协同与调度的剩余差距。
 
 ---
 
@@ -136,73 +163,4 @@
 
 适配需定义 Block Size、量化格式、SWA replay、版本 Hash、租户、淘汰、恢复、P→D 传输和异步流水；跨引擎或跨芯片不能默认 KV 直接共享。910C x86 Linux 5.10 灵衢既有 MemCache 地址窗口问题须单独验证（详见 [既有现场报告](ascend-kernel510-hccs-dram-address-mismatch-kv-offload-comparison.md)）；[运行时对比](mindie-motor-vs-llm-d-architecture-comparison-2026-11-27.md)；[客户端 KV 设计](client-owned-kv-cache-design.md)。
 
----
-
-## 第 8 页｜研发投入及自主维护能力
-
-初步规划估算：复用已有交付平台和分布式运行时，优先一个模型与官方支持 NPU，未源码级拆解；不包括 910B/C 算子移植、新模型开发、年度持续维护及采购。
-
-| 工作包 | 人天 |
-|---|---:|
-| 编译环境适配 | 10–20 |
-| 性能复现与对标 | 15–30 |
-| 源码架构与依赖分析 | 15–25 |
-| API Server | 10–20 |
-| 分布式运行时 | 20–40 |
-| PD 分离 | 30–60 |
-| KV Pool | 40–80 |
-| 可观测性 | 10–20 |
-| 故障恢复与高可用 | 20–40 |
-| 精度、性能及稳定性 | 20–40 |
-| 商用部署交付 | 15–30 |
-| **合计** | **205–405** |
-
-![研发投入估算，人天区间中值](../assets/deepseek-inference-stack-adoption/engineering-effort.svg)
-
-数据：[CSV](../assets/deepseek-inference-stack-adoption/effort-data.csv)。首期 40–75 人天是前三项之和，已包含在合计内。团队技能结构：算子/编译器、通信、引擎、分布式/KV、模型适配、测试交付。需按模块明确内部 Owner、上游维护边界、故障升级通道与年度维护预算；人天不等于工期。
-
----
-
-## 第 9 页｜技术演进、依赖与风险
-
-| 风险 | 决策前必须获取的证据 |
-|---|---|
-| 上游技术收敛 | vLLM-Ascend 直接/等效实现的 PR、Release、实际性能；预估交付时的剩余收益 |
-| 模型演进 | DeepSeek 后续模型适配计划、内部 Day 0 支撑与成本 |
-| 软件版本绑定 | CANN、驱动固件、GCC、PyTorch/torch-npu、TileLang、算子依赖和补丁的 SBOM |
-| 独立维护 | 干净离线环境从公开代码构建；Profile、通信排障、故障恢复和回归测试 |
-| License | DeepInfer Apache-2.0；逐依赖检查许可、模型条款、再分发、专利与客户交付 |
-| 正确性 | Logits/KV 同路径确定性；不同实现容差、长上下文、投机回滚、批次不变性 |
-| 生产稳定性 | 持续压测、内存泄漏、慢卡、网络抖动、节点故障、请求恢复与回滚 |
-
-机会成本：比较同一研发预算投入现有 vLLM-Ascend 优化能够取得的收益；如果正式交付时的性能差距不足以回收投入，则 No-Go。不能假设未来一定收敛；分别测算差距扩大、维持、缩小三种情景。上游公开代码可复现率、关键功能覆盖率与自主维护覆盖率均应给出分母与验收方法，当前不填主观百分比。
-
----
-
-## 第 10 页｜商业价值、实施与最终决策
-
-同等模型、精度及 SLO 的 Goodput 提升 r 时，理论算力需求减少 r/(1+r)。这是固定业务规模、线性可缩容的上限估算，未计入冗余与离散资源配置。
-
-| Goodput 提升 | 理论算力节省 |
-|---:|---:|
-| 10% | 9.1% |
-| 20% | 16.7% |
-| 30% | 23.1% |
-| 50% | 33.3% |
-| 100% | 50.0% |
-
-![吞吐提升与理论算力节省](../assets/deepseek-inference-stack-adoption/roi.svg)
-
-[可复算数据](../assets/deepseek-inference-stack-adoption/roi-data.csv)。年度净收益 = 可减少的算力年度 TCO − 新增存储、网络、运维与维护成本；回收期 = 一次性研发投入 / 年度净收益（净收益为正时）。需取得客户负载与规模、单位卡 TCO、预计销售价值、长期维护成本；没有这些数据不写回收期。
-
-| 决策阶段 | 验收与材料 |
-|---|---|
-| G1 可复现 | 锁版本、离线构建、正确性、官方 Pareto 复现 |
-| G2 性能价值 | 同条件对照、真实 Agent Goodput、归因、目标硬件矩阵 |
-| G3 工程可行性 | PD/KV/运行时 PoC、源码 LOC 与模块 WBS、人天及团队 Owner |
-| G4 商业评审 | ROI 敏感性、供应链与 License、客户场景、SLO/HA 验收 |
-| 最终决策 | 通过硬门槛且增量收益覆盖成本则 Go，否则 No-Go；证据不足保持预研状态 |
-
-**待补材料（均嵌入对应页，不另设附件）：** 开源仓库/依赖和 11-28 diff（2–4页）；vLLM-Ascend PR/调用链（4页）；实测与消融（5页）；950PR/950DT/910C/910B 适配（6页）；生产缺口与 KV/PD PoC（7页）；源码 WBS（8页）；上游 Roadmap、SBOM、License（9页）；客户 TCO、敏感性及最终决策（10页）。
-
-**证据边界：** 本稿重新读取 DeepInfer README、部署 Q&A 和 vLLM-Ascend README；未进行逐仓库代码统计、全部 PR 审计、实机测试或客户成本调研。官方原文为当前 main 快照，正式评审需固定 commit。本文为公开技术研究与通用规划估算，不披露内部客户/硬件资产数量。
+> 证据边界：本次核对具体 commit 与 PR 元数据、描述及官方部署指南；尚未逐项验证完整 diff、发布包含关系及目标硬件实测。第 8–10 页已按要求移除。

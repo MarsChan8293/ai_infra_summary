@@ -1,9 +1,7 @@
-# 图表与数据
+# 图表
 
-- architecture.svg：逻辑开源全景。
-- performance-attribution.svg：性能归因框架。
-- kv-cache.svg：KV 数据路径。
-- engineering-effort.svg / effort-data.csv：规划区间，合计 205–405 人天。
-- roi.svg / roi-data.csv：理论算力节省，不代表客户实测。
+- architecture.svg：整体开源逻辑架构，KV Pool 位于引擎和 3FS 之间。
+- performance-attribution.svg：核心技术集成状态，依据正文 PR 元数据。
+- kv-cache.svg：生产 KV 路径，非已验证的接入方案。
 
-SVG 自包含，无外部资源。本次未执行视觉渲染验收；正式评审前需核对中文字体与图示。
+V0.2 删除原第 8–10 页对应工作量和 ROI 资产。SVG 自包含；未执行浏览器视觉渲染验收。
