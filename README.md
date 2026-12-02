@@ -6,6 +6,19 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 
 ## 专题方案
 
+### Phoenix vs Tutti：直通存储、KV Cache 与模型支持对比（2026-12-02）
+
+**[阅读完整特性、模型、硬件对比及 PoC 方案](docs/phoenix-vs-tutti-storage-and-model-support-2026-12-02.md)**
+
+![Phoenix 与 Tutti 软件栈](assets/phoenix-vs-tutti/architecture.svg)
+
+- **架构差异**：Phoenix host-driven direct DMA / LMCache GDS / phxloader；Tutti GPU-driven NVMe / 原生 KV Connector。
+- **模型边界**：Tutti v0.2.0 支持 MiniMax M3 特定布局，通用 multi-group、DeepSeek 与 CUDA Graph 不支持；V4.1 Flash 优先验证 Phoenix + LMCache。
+- **昇腾**：Tutti Roadmap #16 披露 910B 可行性验证，尚未开源；Phoenix NPU 路径仍处研究阶段。
+- **性能**：保留公开带宽、H20 TP8 的 5 秒 TTFT 并发实验与 [SVG/CSV 数据](assets/phoenix-vs-tutti/README.md)；非同环境直接对照。
+
+> 公开资料归档，历史细项未逐项复核处已标注，未进行目标硬件实测。
+
 ### MindIE-Motor vs llm-d：分布式推理运行时架构与功能对比（2026-11-27）
 
 **[阅读完整架构对比、能力矩阵、适配工作量与异构推理平台建议](docs/mindie-motor-vs-llm-d-architecture-comparison-2026-11-27.md)**
