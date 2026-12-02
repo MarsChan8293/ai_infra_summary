@@ -1,0 +1,6 @@
+metric,configuration,value,unit,scope,source
+aggregate_read_bandwidth,Phoenix,24,GB/s,4 SSD independent reported test,https://github.com/xPU-IO/Phoenix
+aggregate_read_bandwidth,Tutti,25,GB/s,4 SSD independent reported test,https://github.com/xPU-IO/Tutti
+max_concurrency_at_mean_ttft_5s,DRAM only,7,requests,8xH20 TP8 256K production trace,https://blog.lmcache.ai/en/2026/11/09/lmcache-xpu-io-lmcache-meets-gpu-direct-storage/
+max_concurrency_at_mean_ttft_5s,DRAM+SSD,13,requests,8xH20 TP8 256K production trace,https://blog.lmcache.ai/en/2026/11/09/lmcache-xpu-io-lmcache-meets-gpu-direct-storage/
+max_concurrency_at_mean_ttft_5s,Phoenix+SSD,37,requests,8xH20 TP8 256K production trace,https://blog.lmcache.ai/en/2026/11/09/lmcache-xpu-io-lmcache-meets-gpu-direct-storage/
