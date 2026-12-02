@@ -85,6 +85,8 @@
 
 ## 第 5 页｜性能收益及核心技术归因（DeepInfer vs vLLM-Ascend）
 
+扩展专题：[DeepInfer 与 SGLang、vLLM、vLLM-Ascend 的完整公开性能对比及 SVG/CSV](deepinfer-performance-comparison.md)。
+
 ### 5.1 同类核心特性对照
 
 | 核心特性 | DeepInfer | vLLM-Ascend（证据与状态） | 增量价值判断 / 验证指标 |

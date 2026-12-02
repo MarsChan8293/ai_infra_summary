@@ -6,6 +6,15 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 
 ## 专题方案
 
+### DeepInfer vs SGLang / vLLM / vLLM-Ascend：性能对比（2026-12-02）
+
+**[阅读完整性能对照、证据等级及 950PR/950DT PoC](docs/deepinfer-performance-comparison.md)**
+
+![B200 AgentX 相对性能](assets/deepinfer-performance-comparison/agentx-relative.svg)
+
+- GPU：SGLang 同机测试、vLLM 发布曲线对照及 B200 社区 AgentX 全并发数据；明确 TTFT 与吞吐权衡。
+- 昇腾：950DT 生产披露、未公开竞品对照，950PR/910B/C 同条件性能待测；[SVG 与 CSV](assets/deepinfer-performance-comparison/README.md)。
+
 ### DeepSeek 开源推理技术栈引入可行性分析（2026-12-02）
 
 **[阅读七页决策评审稿](docs/deepseek-inference-stack-adoption.md)**

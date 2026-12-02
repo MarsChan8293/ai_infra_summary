@@ -1,0 +1,9 @@
+concurrency,deepinfer_total_tokens_per_s_per_gpu,relative_total_pct,deepinfer_p50_user_tokens_per_s,relative_user_pct,ttft_p50_ms
+1,6186,79,391,59,130
+4,8967,87,382,60,100
+8,15399,91,356,59,100
+16,28864,98,327,65,100
+32,60355,97,292,93,820
+64,116178,99,223,94,1080
+128,175862,102,171,115,1530
+256,310586,102,121,145,2510

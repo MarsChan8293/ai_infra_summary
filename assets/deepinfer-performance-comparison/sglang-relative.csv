@@ -1,0 +1,5 @@
+metric,relative_pct,metric_type
+GB300 prefill peak,104.00,measured_relative_prefill_throughput
+B300 prefill peak,104.00,measured_relative_prefill_throughput
+Decode batch 8,100.00,inverse_step_time_proxy
+Decode batch 16–256 max,107.99,inverse_step_time_proxy

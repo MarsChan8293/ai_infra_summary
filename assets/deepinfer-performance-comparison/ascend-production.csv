@@ -1,0 +1,6 @@
+metric,ascend_950dt,unnamed_reference,ascend_relative_pct
+Prefill cold tokens/s/card,26030,77740,33.5
+Prefill including cached tokens/s/card,929600,2776000,33.5
+Decode output tokens/s/card,7409,17840,41.5
+Single-stream output tokens/s,137.9,238.9,57.7
+Off-peak revenue CNY/card/hour,117.9,318.1,37.1
