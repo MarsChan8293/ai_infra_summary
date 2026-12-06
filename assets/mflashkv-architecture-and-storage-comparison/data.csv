@@ -1,0 +1,11 @@
+metric,value,unit,evidence
+M4_KV_relative,0.25,ratio,official_model_blog
+M4_prefill_relative,4.48,ratio,official_model_blog
+M4_decode_relative,8,ratio,official_model_blog
+replay_sessions,768,sessions,historical_unverified
+median_tpot,14.2,ms,historical_unverified
+HBM_cost,220,USD_per_GB,illustrative_unverified
+DRAM_cost_low,10,USD_per_GB,illustrative_unverified
+DRAM_cost_high,34,USD_per_GB,illustrative_unverified
+SSD_cost,1.25,USD_per_GB,illustrative_unverified
+HBM_SSD_cost_ratio,176,ratio,derived_assumption

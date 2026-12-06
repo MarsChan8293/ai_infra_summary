@@ -6,6 +6,16 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 
 ## 专题方案
 
+### MFlashKV：设备主动 NVMe I/O、MSA2 与昇腾适配（2026-12-07）
+
+**[阅读完整架构、硬件依赖、横向比较及 PoC](docs/mflashkv-architecture-and-storage-comparison.md)**
+
+![MFlashKV CUDA/Ascend I/O 架构](assets/mflashkv-architecture-and-storage-comparison/architecture.svg)
+
+- 4 KiB raw block、IoLink、submit/finish、graph replay；明确 CUDA RoCEv2 与 Ascend 950 UDMA/URMA 的 DRAM target 边界。
+- MSA2 lookahead 与实时 Decode SSD 冷读；对比 Tutti、Phoenix、Mooncake；950PR/DT、910B/C、Hopper、RTX PRO 5000 适配矩阵。
+- 公开数据与历史转载分级、IOPS 预算、SSD 安全及寿命、引擎集成与芯片设计启示。[SVG/CSV](assets/mflashkv-architecture-and-storage-comparison/README.md)。
+
 ### DeepInfer vs SGLang / vLLM / vLLM-Ascend：性能对比（2026-12-02）
 
 **[阅读完整性能对照、证据等级及 950PR/950DT PoC](docs/deepinfer-performance-comparison.md)**
