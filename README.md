@@ -4,6 +4,19 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 
 归档规范：[AGENTS.md](AGENTS.md)（完整技术分析、可编辑 SVG、原始数据、证据边界）。
 
+### Agentic Inference Optimization：全生态项目对比与 MindIE-Motor 集成选型（2026-12-12）
+
+**[阅读完整生态分层、18 个项目对比、昇腾支持矩阵及 Motor 集成架构](docs/agentic-inference-optimization-ecosystem-comparison-2026-12-12.md)**
+
+![Agentic Inference Optimization 生态架构](assets/agentic-inference-optimization-ecosystem-comparison/architecture.svg)
+
+- 覆盖概念节点 18 个 canonical 项目及 msServiceProfiler、msAgent、CANNBot-DSL、MindIE-Motor 等关联组件；按 Agent、Harness、搜索/仿真、引擎生成、Kernel、执行面分层，不把不同层项目当成同类竞品。
+- 重点比较 InferRSI、RedRSI、CANNBot/CANNBot-DSL 与昇腾原生调优工具；区分真机专项、原生工具链、硬件预设和无证据四个等级。[昇腾支持矩阵](assets/agentic-inference-optimization-ecosystem-comparison/hardware-matrix.svg)
+- 建议 Motor 保持唯一生产执行权威；InferRSI 做实验与验收，RedRSI/CANNBot 做策略与候选生成，msModeling/msServiceProfiler 做确定性搜索，msAgent 做诊断。
+- 明确 910C/950DT 项目方实验、950PR 证据边界、RoofLang 950DT 仅预设、MetaInfer Hygon 不等于 Ascend，以及 EngineTailor / xLLM Workflow 的许可风险。
+
+> 公开项目能力与项目方实验快照，不代表这些组件已相互集成或已形成生产级集群自治产品。
+
 ## 专题方案
 
 ### MFlashKV：设备主动 NVMe I/O、MSA2 与昇腾适配（2026-12-07）
