@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1020" viewBox="0 0 1400 1020" role="img" aria-labelledby="title desc">
+<title id="title">Agentic Inference Optimization ecosystem architecture</title>
+<desc id="desc">Layered ecosystem map: agent strategy, harness and evaluation, deterministic search and diagnostics, engine generation and kernel toolchain, and MindIE-Motor execution plane.</desc>
+<defs>
+  <style>
+    .bg{fill:#f7f9fc}.title{font:700 28px Arial,sans-serif;fill:#16243a}.sub{font:15px Arial,sans-serif;fill:#506078}
+    .layer{font:700 17px Arial,sans-serif;fill:#203047}.card{stroke-width:1.6;rx:12;ry:12}
+    .ct{font:700 16px Arial,sans-serif;fill:#14253c}.tx{font:13px Arial,sans-serif;fill:#42536b}
+    .hint{font:12px Arial,sans-serif;fill:#64748b}.arrow{stroke:#64748b;stroke-width:2;fill:none;marker-end:url(#a)}
+  </style>
+  <marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#64748b"/></marker>
+</defs>
+<rect class="bg" width="1400" height="1020"/>
+<text class="title" x="48" y="52">Agentic Inference Optimization：生态分层与产品职责</text>
+<text class="sub" x="48" y="80">项目按技术职责归类，不代表已集成；MindIE-Motor 保持生产执行权威。</text>
+<rect x="35" y="110" width="1330" height="145" rx="16" fill="#eef3ff" stroke="#b7c8ed"/>
+<text class="layer" x="58" y="140">1 · Agent / Strategy / Workflow Evolution</text>
+<rect class="card" x="58" y="158" width="230" height="72" fill="#dce8ff" stroke="#6d8fcb"/><text class="ct" x="76" y="186">RedRSI-Serve</text><text class="tx" x="76" y="209">双层 Multi-Agent / Runtime RSI</text>
+<rect class="card" x="310" y="158" width="205" height="72" fill="#dce8ff" stroke="#6d8fcb"/><text class="ct" x="328" y="186">EAT</text><text class="tx" x="328" y="209">Supervisor 演化 Agent Team</text>
+<rect class="card" x="537" y="158" width="225" height="72" fill="#dce8ff" stroke="#6d8fcb"/><text class="ct" x="555" y="186">CANNBot</text><text class="tx" x="555" y="209">Ascend Agent / Skills / Harness</text>
+<rect class="card" x="784" y="158" width="215" height="72" fill="#dce8ff" stroke="#6d8fcb"/><text class="ct" x="802" y="186">MindIE-SD</text><text class="tx" x="802" y="209">DiT / Diffusion 专用 Agent</text>
+<rect class="card" x="1021" y="158" width="315" height="72" fill="#dce8ff" stroke="#6d8fcb"/><text class="ct" x="1039" y="186">msAgent / AscendRoad Skills</text><text class="tx" x="1039" y="209">诊断、部署、采集和工作流技能</text>
+<rect x="35" y="280" width="1330" height="175" rx="16" fill="#eaf7f2" stroke="#9bcdb8"/>
+<text class="layer" x="58" y="310">2 · Harness / Correctness / Benchmark / Promotion</text>
+<rect class="card" x="58" y="329" width="250" height="92" fill="#d6f0e4" stroke="#55a581"/><text class="ct" x="76" y="360">InferRSI</text><text class="tx" x="76" y="384">Campaign / Box / Judge / Evidence</text><text class="hint" x="76" y="404">首选验收与实验管理基础</text>
+<rect class="card" x="328" y="329" width="205" height="92" fill="#d6f0e4" stroke="#55a581"/><text class="ct" x="346" y="360">EngineTailor / SEIS</text><text class="tx" x="346" y="384">源码演化与冻结验收</text><text class="hint" x="346" y="404">无已核验 Ascend backend</text>
+<rect class="card" x="553" y="329" width="220" height="92" fill="#d6f0e4" stroke="#55a581"/><text class="ct" x="571" y="360">GEAK / Hyperloom</text><text class="tx" x="571" y="384">E2E + Kernel 优化 Harness</text><text class="hint" x="571" y="404">AMD ROCm 参考</text>
+<rect class="card" x="793" y="329" width="220" height="92" fill="#d6f0e4" stroke="#55a581"/><text class="ct" x="811" y="360">FlashInfer-Bench</text><text class="tx" x="811" y="384">Kernel Trace / Eval / apply()</text><text class="hint" x="811" y="404">NVIDIA 参考</text>
+<rect class="card" x="1033" y="329" width="303" height="92" fill="#d6f0e4" stroke="#55a581"/><text class="ct" x="1051" y="360">kern-rsi-demo / xLLM Workflow</text><text class="tx" x="1051" y="384">单卡研究闭环 / Ascend 工程闭环</text><text class="hint" x="1051" y="404">目标引擎与许可边界不同</text>
+<rect x="35" y="480" width="1330" height="145" rx="16" fill="#fff5e8" stroke="#e9c58e"/>
+<text class="layer" x="58" y="510">3 · Search / Simulation / Profiling / Diagnosis</text>
+<rect class="card" x="58" y="528" width="270" height="72" fill="#ffebcf" stroke="#d49a46"/><text class="ct" x="76" y="556">msModeling / OptiX</text><text class="tx" x="76" y="580">仿真 + Serving 参数搜索</text>
+<rect class="card" x="348" y="528" width="260" height="72" fill="#ffebcf" stroke="#d49a46"/><text class="ct" x="366" y="556">msServiceProfiler</text><text class="tx" x="366" y="580">Profiling + 确定性参数寻优</text>
+<rect class="card" x="628" y="528" width="240" height="72" fill="#ffebcf" stroke="#d49a46"/><text class="ct" x="646" y="556">RoofLang</text><text class="tx" x="646" y="580">架构 DSL + 分析仿真搜索</text>
+<rect class="card" x="888" y="528" width="210" height="72" fill="#ffebcf" stroke="#d49a46"/><text class="ct" x="906" y="556">AscendRoad</text><text class="tx" x="906" y="580">部署 / PD / 压测 Skills</text>
+<rect class="card" x="1118" y="528" width="218" height="72" fill="#ffebcf" stroke="#d49a46"/><text class="ct" x="1136" y="556">msAgent</text><text class="tx" x="1136" y="580">慢 Rank / 通信 / 计算诊断</text>
+<rect x="35" y="650" width="1330" height="145" rx="16" fill="#f3edff" stroke="#c7b2ec"/>
+<text class="layer" x="58" y="680">4 · Engine Generation / Model-Specific Runtime / Kernel Toolchain</text>
+<rect class="card" x="58" y="698" width="300" height="72" fill="#e8ddff" stroke="#9d80d4"/><text class="ct" x="76" y="726">MetaInfer / VibeSys</text><text class="tx" x="76" y="750">专用推理框架 / Serving Stack 生成</text>
+<rect class="card" x="378" y="698" width="235" height="72" fill="#e8ddff" stroke="#9d80d4"/><text class="ct" x="396" y="726">Kern</text><text class="tx" x="396" y="750">Manifest + 专用 Runtime</text>
+<rect class="card" x="633" y="698" width="285" height="72" fill="#e8ddff" stroke="#9d80d4"/><text class="ct" x="651" y="726">CANNBot-DSL</text><text class="tx" x="651" y="750">Ascend DSL / Compiler / AOT</text>
+<rect class="card" x="938" y="698" width="398" height="72" fill="#e8ddff" stroke="#9d80d4"/><text class="ct" x="956" y="726">GEAK / FlashInfer-Bench Kernel Patterns</text><text class="tx" x="956" y="750">Kernel generation / trace / correctness / serving eval</text>
+<path class="arrow" d="M700 795 L700 835"/>
+<rect x="35" y="840" width="1330" height="135" rx="16" fill="#e6f1f8" stroke="#7eafcf" stroke-width="2"/>
+<text class="layer" x="58" y="872">5 · Production Execution Plane — 唯一生产实例生命周期权威</text>
+<rect class="card" x="58" y="890" width="1278" height="62" fill="#d5eaf7" stroke="#4e91bd"/><text class="ct" x="78" y="916">MindIE-Motor</text><text class="tx" x="78" y="938">Coordinator · Controller · NodeManager · Deployer · P/D · Autoscaling · Fault Recovery · K8s Resource Plane</text>
+<text class="hint" x="48" y="1003">关键边界：Agent 产生候选；Harness 判定；Motor 执行部署 / 发布 / 回滚。项目分层表示职责映射，不表示已完成代码集成。</text>
+</svg>
