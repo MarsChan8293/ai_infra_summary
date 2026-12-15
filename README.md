@@ -30,6 +30,7 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 - **独立原型**：deepinfer-kv-store-mvp 已有 Memory/Filesystem Backend、LRU、事务恢复和 CUDA Tensor Bridge，但没有真实 DeepInfer E2E、RDMA/3FS 或 NPU 集成。
 - **生态结论**：本次未找到 Mooncake、MemCache、Phoenix、MFlashKV 的 DeepInfer 专用 Connector；通用存储能力不等于已适配。
 - **工程建议**：第一期先做 Prefix KV Persist/Restore；Decode Active KV Swap 与 Ascend CANN/UDMA Backend 单独立项验证。
+- **开发工作量**：NVIDIA Prefix KV 单机 PoC 约 11–18 PW；多机 MVP 累计 19–30 PW；生产级累计 25–40 PW；昇腾 CANN Backend 额外 8–14 PW；Decode Active KV Swap 额外 12–20 PW。均为方案估算，另建议预留 20%–30% 风险储备。
 
 > 证据等级：Draft 代码 / 独立原型 / 官方架构资料；未完成目标硬件端到端验证。
 
