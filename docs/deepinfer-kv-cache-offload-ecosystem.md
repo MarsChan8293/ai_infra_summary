@@ -264,7 +264,95 @@ LMCache #6245 的设备路径以 CUDA `cuMemAlloc` 和 Raw CUDA IPC 为前提。
 | 兼容性 | 模型权重、Tokenizer、KV Layout、引擎 commit 变化 | 版本不兼容时拒绝命中，不允许静默恢复错误 KV |
 | 异构 | NVIDIA 与 Ascend 分别验证 | 不把服务路由、统一 API 或同名 Backend 当作跨芯片 KV ABI 兼容 |
 
-## 9. 最终建议
+## 9. 开发工作量评估
+
+> **估算口径：工程人周（PW），1 人周 = 5 个有效工程工作日。** 以下是基于当前公开代码和接口差异的方案级估算，不是项目承诺或供应商报价。考虑到 LMCache #6245 仍为 Draft，且没有真实 DeepInfer E2E 结果，估算置信度为中低；建议按阶段设置技术 Gate。
+
+### 9.1 估算范围与前提
+
+基准估算限定为：
+
+- **引擎与模型**：固定一个 DeepInfer 版本/Commit 和一个目标模型族，优先以 DeepSeek V4.1 Flash 为验证对象。
+- **硬件**：先做 NVIDIA CUDA 路径；不把昇腾适配包含在基准工作量中。
+- **功能范围**：第一阶段只做 Prefix KV Persist / Restore，即完整 Prefix 命中、外存写回和恢复；**不包含 Decode 期间活跃 KV 的 HBM 驱逐与动态换入**。
+- **存储范围**：先打通 CPU DRAM 与单机本地 NVMe；分布式存储、跨机容灾和大规模多租户作为后续阶段。
+- **实现策略**：以 LMCache #6245 为代码参考，复用可复用的 MP、Lookup、Transfer Future、Block Pin 思路；但需要先解决它与 DeepInfer 官方 main 的接口差异，不能假设 PR 分支可直接安装运行。
+- **质量范围**：估算包含必要单元测试、集成测试、正确性验证和基础性能调优；不包含硬件采购、上游 PR 审核等待、第三方团队排期及 DeepInfer 本身的模型移植。
+
+### 9.2 NVIDIA 单机 Prefix KV PoC 工作分解
+
+| 工作包 | 主要开发内容 | 估算 |
+|---|---|---:|
+| 1. 接口与版本对齐 | 固定 DeepInfer / LMCache Commit；对照 #6245 与官方 main 的 Connector、State Snapshot、注册入口；确定最小补丁边界 | 1–2 PW |
+| 2. Scheduler / Worker Connector | Prefix Lookup、命中长度、Block Table 映射、请求生命周期、Store/Retrieve 调度与失败回退 | 2–3 PW |
+| 3. KV 与 Runtime State 映射 | CA/ICA Tensor 分组、SWA/YoCo/压缩边界状态快照、Context Parallel Rank 完整性、恢复闭包 | 2–3 PW |
+| 4. CUDA 设备传输 | `cuMemAlloc` Raw IPC、Event IPC、异步 D2H/H2D、Snapshot Slot 生命周期、Block Pin/Unpin | 1.5–2.5 PW |
+| 5. 本地存储后端 | 接入并验证 DRAM / 本地 NVMe Backend、容量与淘汰、数据校验、持久化语义 | 1–2 PW |
+| 6. E2E 正确性与故障测试 | 冷/热 Prefix、跨 Rank 恢复、部分 Chunk、Store 失败、Retrieve 超时、服务重启与重算回退 | 2–3 PW |
+| 7. 基础性能与工程化 | TTFT / TPOT、P50/P99、IOPS、带宽、资源占用；配置、日志、基础指标和部署脚本 | 1–2 PW |
+| **合计** | **单机 NVIDIA Prefix KV PoC** | **约 11–18 PW** |
+
+**建议排期：** 3–4 名工程师并行，约 4–7 个自然周。关键路径是接口对齐 → State Snapshot 正确性 → CUDA 异步传输 → E2E 恢复；不能把各工作包简单并行相加。
+
+### 9.3 从 PoC 到可交付产品的增量工作量
+
+| 阶段 | 增量工作 | 累计工作量 | 参考日历周期 |
+|---|---|---:|---:|
+| PoC | 单机、固定模型、Prefix KV、DRAM/本地 NVMe、基本正确性与性能 | **11–18 PW** | 4–7 周 |
+| 多机 MVP | 增加一个分布式存储后端；多节点/多 Rank 协同；重试、背压、超时、取消、元数据一致性；K8s 部署和基础监控；规模化性能测试 | **19–30 PW** | 7–10 周 |
+| 生产级 | 高可用与故障域设计；缓存容量/配额/隔离；版本 Fence 与升级兼容；灰度、回滚、运维诊断；长期稳定性与性能回归 | **25–40 PW** | 10–16 周 |
+
+日历周期假设 3–4 名工程师持续投入，生产化阶段增加测试/运维投入。若只安排一名工程师串行开发，周期会明显拉长。
+
+**分布式后端的口径：** 多机 MVP 只估算接入并验证一个后端（例如 Mooncake 或现有分布式存储接口）。若同时要求 Mooncake、MemCache、3FS 等多个后端分别交付，需按每个后端额外增加约 2–4 PW 估算，具体取决于其 API、传输协议、数据一致性和运维接口。
+
+### 9.4 昇腾与 Active KV Swap 的额外工作量
+
+这两项不应混入 NVIDIA Prefix KV 基线：
+
+| 扩展方向 | 额外工作包 | 额外估算 | 前置条件 |
+|---|---|---:|---|
+| Ascend CANN Transfer Backend | NPU 内存注册/共享、异步拷贝、设备 Event/Fence、跨进程传输、Rank 同步、错误恢复、E2E 与性能验证 | **+8–14 PW** | DeepInfer 引擎本身已能在目标昇腾型号运行，且引擎侧有可扩展接口 |
+| Decode Active KV Swap | HBM 活跃 Block 驱逐、访问预测/预取、Attention 执行窗口协同、Block 所有权、Pin/Fence、deadline miss 回退、并发与尾延迟优化 | **+12–20 PW** | Prefix Persist/Restore 已正确、稳定运行 |
+| DeepInfer 本身的昇腾移植（若尚未支持） | 模型算子/Kernel、通信、内存管理、运行时与模型正确性适配 | **另行评估，初步预留 12–24+ PW** | 需先做模型和算子差距分析；不包含在 +8–14 PW 的 KV Backend 估算内 |
+
+**昇腾估算的重点不是改一层 API 名称。** CUDA Raw IPC、CUDA Event 和 `cuMemAlloc` 的语义不能直接映射成 CANN 实现。需要独立验证设备内存句柄、进程间可见性、异步拷贝、同步原语、Host 内存路径以及多 Rank 生命周期。
+
+### 9.5 推荐团队配置
+
+| 角色 | 建议投入 | 主要职责 |
+|---|---:|---|
+| 推理引擎工程师 | 1 人 | DeepInfer Scheduler / Worker 接口、Block Table、Runtime State、请求生命周期 |
+| KV Cache / 存储工程师 | 1 人 | LMCache MP、Prefix Index、Storage Backend、缓存版本和容量管理 |
+| GPU / 设备运行时工程师 | 0.5–1 人 | CUDA IPC、Event、异步 D2H/H2D；后续负责 CANN Backend |
+| 测试与性能工程师 | 0.5–1 人 | KV 正确性、故障注入、性能基线、压力测试和回归 |
+| 平台 / DevOps | 需要时投入 0.5 人 | K8s 部署、监控、配置、灰度和运维接入 |
+
+PoC 阶段建议至少保证 3 名核心工程师可持续投入；如果引擎接口和设备传输分别由不同团队负责，应增加接口联调和排期缓冲。
+
+### 9.6 主要不确定性与风险缓冲
+
+1. **接口差异是第一风险。** LMCache #6245 使用的 State Snapshot 和 Connector 注册接口，在本次核对的 DeepInfer 官方 main 中没有找到完全对应实现。基准估算已包含 1–2 PW 的接口对齐；如果需要大幅修改 DeepInfer 核心执行路径，建议额外预留 2–5 PW。
+2. **Runtime State 的正确性复杂度高于 Tensor 搬运。** CA/ICA、SWA、YoCo consumer state、压缩边界和 Context Parallel Rank 必须形成完整恢复闭包；只恢复 Attention KV 不代表请求可正确续算。
+3. **异步传输容易出现隐式同步。** Snapshot Slot、Event、Future、Block Pin 的生命周期错误可能导致数据竞争、显存复用或请求尾延迟恶化。
+4. **性能收益依赖实际工作负载。** Prefix 命中率、SSD 读取带宽、D2H/H2D 开销、请求排队和 Prefill 负载都会改变收益；不能以缓存容量或顺序读带宽代替端到端收益。
+5. **跨芯片适配不共享全部实现。** CUDA 与 CANN 的设备内存、IPC、Event 和传输路径要分别开发与验收。
+
+建议在上述估算基础上增加 **20%–30% 项目风险储备**。若 DeepInfer 官方接口仍在快速变化，或必须同步推进昇腾移植，应采用滚动估算，不宜一次性锁定总工期。
+
+### 9.7 立项建议与阶段 Gate
+
+建议先立一个 **11–18 PW 的 NVIDIA Prefix KV PoC**，不要一开始就把分布式后端、昇腾和 Active KV Swap 全部纳入一期。
+
+- **Gate 1：接口可行。** 固定版本，完成 Scheduler / Worker Hook 对接；证明官方引擎可以稳定暴露和恢复必要 KV / Runtime State。
+- **Gate 2：正确性闭环。** 冷缓存与热缓存输出一致；跨 Rank、边界 Chunk 和失败回退正确；未完整恢复的 Prefix 必须重算。
+- **Gate 3：性能闭环。** 在同模型、同硬件、同输入与并发下，测量 TTFT、TPOT、P99、吞吐、NVMe 读写和 GPU/CPU 占用，证明 Offload 的净收益。
+- **Gate 4：产品化。** 再投入多机存储、K8s 部署、故障自愈、可观测性和容量治理。
+- **Gate 5：异构与 Active Swap。** 在通用接口稳定后分别立项 CANN Backend 和 Decode Active KV Swap。
+
+**立项判断：** 如果目标只是让 DeepInfer 具备 Prefix KV 外存复用，工作量可控，适合先做 PoC；如果目标是对标 DeepSeek 内部生产系统，覆盖多级存储、跨节点 GDR、Active KV Swap、故障自治和昇腾异构，实际是一个独立的推理缓存子系统，不应按一个 Connector 插件的规模立项。
+
+## 10. 最终建议
 
 1. **优先跟踪并复用 LMCache #6245**：它是当前唯一找到较完整 DeepInfer Scheduler / Worker Connector 的公开实现，但先解决官方 main 接口差异和 PR 未合入问题。
 2. **将 deepinfer-kv-store-mvp 作为存储层参考**：借鉴 Envelope、事务、校验、LRU 与崩溃恢复，不直接依赖它承担真实模型数据面。
@@ -272,7 +360,7 @@ LMCache #6245 的设备路径以 CUDA `cuMemAlloc` 和 Raw CUDA IPC 为前提。
 4. **第一期做 Prefix KV Persist / Restore**；Active Decode KV Swap 单列为第二阶段研究。
 5. **昇腾单独设计 Transfer Backend**：950PR/950DT 的支持不能由 CUDA IPC 代码推导，910B/910C 还要先确认 DeepInfer 引擎本身的适用范围。
 
-## 10. 参考资料与证据入口
+## 11. 参考资料与证据入口
 
 ### DeepInfer 官方
 - [DeepInfer Repository](https://github.com/deepseek-ai/DeepInfer)
