@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">DeepInfer KV Cache Offload ecosystem and LMCache MP integration</title>
+  <desc id="desc">Logical architecture showing DeepInfer scheduler and workers connected through a draft LMCache connector to the LMCache multiprocess server and configurable memory, local SSD, or distributed storage backends. The diagram distinguishes verified connector design from unverified production and Ascend paths.</desc>
+  <defs>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#60a5fa"/></marker>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#34d399"/></marker>
+    <marker id="ay" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#fbbf24"/></marker>
+    <style>
+      text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",Arial,sans-serif;fill:#e5edf8}
+      .h{font-size:23px;font-weight:700}.sub{font-size:16px;fill:#aebdd1}.body{font-size:17px}.small{font-size:14px;fill:#aebdd1}
+      .blue{fill:#132b49;stroke:#60a5fa;stroke-width:2}.green{fill:#12372f;stroke:#34d399;stroke-width:2}
+      .gold{fill:#3c3014;stroke:#fbbf24;stroke-width:2}.muted{fill:#1c2635;stroke:#64748b;stroke-width:1.5}
+      .lb{fill:none;stroke:#60a5fa;stroke-width:3;marker-end:url(#ab)}.lg{fill:none;stroke:#34d399;stroke-width:3;marker-end:url(#ag)}.ly{fill:none;stroke:#fbbf24;stroke-width:3;marker-end:url(#ay)}
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="#0b1220"/>
+  <text x="54" y="54" class="h" font-size="29">DeepInfer KV Cache Offload：LMCache MP Draft Connector</text>
+  <text x="54" y="83" class="sub">逻辑架构 / 截至 2026-12-15；不是已验证的生产部署拓扑</text>
+  <rect x="54" y="125" width="390" height="170" rx="16" class="blue"/>
+  <text x="80" y="164" class="h">DeepInfer Scheduler</text>
+  <text x="80" y="198" class="body">Prefix / hash-chain lookup</text>
+  <text x="80" y="229" class="body">计算可恢复 hit length</text>
+  <text x="80" y="260" class="body">分配本地 Block Table</text>
+  <rect x="54" y="350" width="390" height="310" rx="16" class="green"/>
+  <text x="80" y="390" class="h">DeepInfer Workers（各 Rank）</text>
+  <rect x="80" y="414" width="338" height="66" rx="10" fill="#0d2925" stroke="#34d399"/>
+  <text x="98" y="442" class="body">CA / ICA paged KV</text>
+  <text x="98" y="465" class="small">Attention Engine Group / DeepInfer block IDs</text>
+  <rect x="80" y="493" width="338" height="66" rx="10" fill="#0d2925" stroke="#34d399"/>
+  <text x="98" y="521" class="body">Runtime State Snapshot</text>
+  <text x="98" y="544" class="small">SWA / YoCO consumer SWA / compression boundary</text>
+  <text x="80" y="595" class="body">GPU snapshot slots + async D2H/H2D</text>
+  <text x="80" y="625" class="small">Pin cache blocks until all relevant rank transfers drain</text>
+  <rect x="530" y="235" width="370" height="285" rx="16" class="blue"/>
+  <text x="556" y="276" class="h">LMCache DeepInfer Connector</text>
+  <rect x="556" y="300" width="318" height="70" rx="10" fill="#10233b" stroke="#60a5fa"/>
+  <text x="574" y="329" class="body">Scheduler Adapter</text>
+  <text x="574" y="352" class="small">Lookup / matched-prefix / lifecycle</text>
+  <rect x="556" y="386" width="318" height="98" rx="10" fill="#10233b" stroke="#60a5fa"/>
+  <text x="574" y="416" class="body">Worker Adapter</text>
+  <text x="574" y="440" class="small">Register cache groups / Store / Retrieve</text>
+  <text x="574" y="463" class="small">Transfer futures / error fallback</text>
+  <rect x="988" y="235" width="398" height="285" rx="16" class="blue"/>
+  <text x="1014" y="276" class="h">LMCache MP Server</text>
+  <text x="1014" y="319" class="body">Hash / Prefix Lookup</text>
+  <text x="1014" y="352" class="body">Multiprocess Transfer</text>
+  <text x="1014" y="385" class="body">Object Groups / Metadata</text>
+  <text x="1014" y="430" class="small">Storage backend is configured separately.</text>
+  <text x="1014" y="456" class="small">PR does not prove a tested SSD / 3FS deployment.</text>
+  <path d="M444 205 H500 V333 H530" class="lb"/>
+  <text x="456" y="190" class="small">lookup plan</text>
+  <path d="M444 495 H488 V436 H530" class="lg"/>
+  <text x="452" y="485" class="small">KV + state</text>
+  <path d="M900 375 H988" class="lb"/>
+  <text x="916" y="358" class="small">async store / retrieve</text>
+  <rect x="540" y="590" width="250" height="110" rx="14" class="gold"/>
+  <text x="565" y="628" class="h">CPU DRAM</text>
+  <text x="565" y="661" class="small">Memory / shared-memory tier</text>
+  <rect x="835" y="590" width="250" height="110" rx="14" class="gold"/>
+  <text x="860" y="628" class="h">Local NVMe SSD</text>
+  <text x="860" y="661" class="small">Persistent backend / TBD</text>
+  <rect x="1130" y="590" width="250" height="110" rx="14" class="gold"/>
+  <text x="1155" y="628" class="h">Distributed Store</text>
+  <text x="1155" y="661" class="small">3FS / remote pool / TBD</text>
+  <path d="M1187 520 V555 H665 V590" class="ly"/>
+  <path d="M1187 555 H960 V590" class="ly"/>
+  <path d="M1187 555 H1255 V590" class="ly"/>
+  <rect x="54" y="735" width="1332" height="112" rx="14" class="muted"/>
+  <text x="80" y="774" class="h">验证边界（不可误读）</text>
+  <text x="80" y="808" class="body">已见：LMCache MP Connector Draft、CA/ICA + Runtime State 快照、异步传输设计。</text>
+  <text x="80" y="833" class="body">未证实：DeepInfer 官方 main 直接兼容、端到端 SSD/3FS、Decode 活跃 KV 动态换出、Ascend IPC/UDMA 适配与生产性能。</text>
+</svg>
