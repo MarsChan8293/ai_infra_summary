@@ -19,6 +19,21 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 
 ## 专题方案
 
+### DeepInfer KV Cache Offload：LMCache Connector、独立 KV Store 与昇腾适配评估（2026-12-15）
+
+**[阅读完整 GitHub 生态调查、LMCache #6245 代码拆解、官方接口差异与实施路线](docs/deepinfer-kv-cache-offload-ecosystem.md)**
+
+![DeepInfer KV Cache Offload 逻辑架构](assets/deepinfer-kv-cache-offload-architecture.svg)
+
+- **最接近真实适配**：LMCache PR #6245 有 DeepInfer Scheduler/Worker MP Connector Draft（10 个文件、约 2,304 行新增），覆盖 CA/ICA KV、Runtime State Snapshot、异步 Store/Retrieve、Block Pin；仍 Open + Draft、未合入。
+- **关键阻塞**：#6245 使用的 State Snapshot 与 Connector 注册接口，在本次核对的 DeepInfer 官方 main 中未找到对应实现；不能直接安装使用。
+- **独立原型**：deepinfer-kv-store-mvp 已有 Memory/Filesystem Backend、LRU、事务恢复和 CUDA Tensor Bridge，但没有真实 DeepInfer E2E、RDMA/3FS 或 NPU 集成。
+- **生态结论**：本次未找到 Mooncake、MemCache、Phoenix、MFlashKV 的 DeepInfer 专用 Connector；通用存储能力不等于已适配。
+- **工程建议**：第一期先做 Prefix KV Persist/Restore；Decode Active KV Swap 与 Ascend CANN/UDMA Backend 单独立项验证。
+
+> 证据等级：Draft 代码 / 独立原型 / 官方架构资料；未完成目标硬件端到端验证。
+
+
 ### MFlashKV：设备主动 NVMe I/O、MSA2 与昇腾适配（2026-12-07）
 
 **[阅读完整架构、硬件依赖、横向比较及 PoC](docs/mflashkv-architecture-and-storage-comparison.md)**
