@@ -8,6 +8,8 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 
 **[阅读 SRS V1.0：团队协作、飞书入口、共享 Session、Kubernetes Workspace 与异构算力调度](docs/ai-infra-agent-developer-platform-srs-2026-12-16.md)**
 
+![AI Infra Developer Platform 逻辑架构](assets/ai-infra-agent-developer-platform-srs/architecture.svg)
+
 - 定义面向 vLLM、vLLM-Ascend、SGLang、DeepInfer 研发的统一 Agent 开发协作平台；覆盖组织/RBAC、Agent Adapter、Session、Workspace、Task/Run、Runtime/Daemon、资源池和审计。
 - 将飞书定义为一级交互入口：私聊/群聊、@Agent、身份绑定、任务创建、Session 续接、状态/产物回传及审批。
 - 明确多人 Session 默认采用单写者、多观察者和控制权租约；Workspace 与 Session 分离建模。
