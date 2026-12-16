@@ -4,6 +4,19 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 
 归档规范：[AGENTS.md](AGENTS.md)（完整技术分析、可编辑 SVG、原始数据、证据边界）。
 
+### AI Infra Agent Developer Platform：软件需求规格说明书（2026-12-16）
+
+**[阅读 SRS V1.0：团队协作、飞书入口、共享 Session、Kubernetes Workspace 与异构算力调度](docs/ai-infra-agent-developer-platform-srs-2026-12-16.md)**
+
+- 定义面向 vLLM、vLLM-Ascend、SGLang、DeepInfer 研发的统一 Agent 开发协作平台；覆盖组织/RBAC、Agent Adapter、Session、Workspace、Task/Run、Runtime/Daemon、资源池和审计。
+- 将飞书定义为一级交互入口：私聊/群聊、@Agent、身份绑定、任务创建、Session 续接、状态/产物回传及审批。
+- 明确多人 Session 默认采用单写者、多观察者和控制权租约；Workspace 与 Session 分离建模。
+- 规划 Ascend、NVIDIA、AMD/PPU 统一资源抽象；区分轻量共享开发与独占性能测试，预留 Volcano/Kueue/HAMi、Device Plugin 和拓扑感知调度。
+- 提供 V1.0/V1.1/V2.0 范围、需求 ID、数据模型、状态机、API 草案、非功能指标、验收矩阵及 Sprint 计划。
+- 技术参考 Orca、Multica、OpenHands、Paperclip、Scion、AgentTeams；明确第三方现有能力、产品需求和待 PoC 验证项之间的边界。
+
+> 本文为研发评审需求基线，尚需架构评审冻结具体协议、调度器职责、目标硬件和飞书权限配置。
+
 ### Agentic Inference Optimization：全生态项目对比与 MindIE-Motor 集成选型（2026-12-12）
 
 **[阅读完整生态分层、18 个项目对比、昇腾支持矩阵及 Motor 集成架构](docs/agentic-inference-optimization-ecosystem-comparison-2026-12-12.md)**
