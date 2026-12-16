@@ -72,6 +72,8 @@
 - 展示：成员、任务目标、Session 标题/摘要、当前执行阶段、Agent、Session 状态、持续时间、最后活动时间、关联 Workspace、机器/集群、GPU/NPU 分配情况和实际利用率。
 - 结果：负责人能判断团队正在开展哪些工作、工作负载分布、哪些任务需要协调，而不必逐个询问成员。
 
+![场景 A：团队工作全景 Dashboard](../assets/ai-infra-agent-developer-platform-srs/scenario-team-overview.svg)
+
 **场景 B：查看某个成员或 Session 的具体工作内容**
 
 - 角色：团队负责人、平台管理员（按权限范围）。
@@ -80,12 +82,16 @@
 - 结果：管理者能够判断 Agent 是否按预期工作、是否遇到阻塞、是否重复劳动，以及当前产出是什么。
 - 权限边界：团队负责人默认可只读查看本团队 Session 工作内容；平台管理员可查看组织范围内内容。查看权限与输入控制权、终端控制权分离。Secret、Token、密码、私钥等必须脱敏；原始命令参数、文件内容等敏感范围可由组织策略进一步限制，所有敏感内容查看应留审计记录。
 
+![场景 B：Session 工作内容与执行时间线](../assets/ai-infra-agent-developer-platform-srs/scenario-session-inspection.svg)
+
 **场景 C：从机器视角查看资源占用与工作负载**
 
 - 角色：团队负责人、资源管理员、平台管理员。
 - 触发：进入「机器与资源」视图，选择集群、资源池或具体机器。
 - 操作：查看机器在线状态、CPU/内存/磁盘/网络、GPU/NPU 型号与卡数、每张设备的分配者、关联 Session/Workspace、分配模式（共享/独占）、已分配显存/配额、实际设备利用率和租约到期时间。
 - 结果：管理者能从机器反查到使用者和 Session，也能从 Session 反查到机器与设备；区分「已分配但空闲」「正在计算」「排队等待」「故障/失联」等状态，发现资源闲置、超卖和热点机器。
+
+![场景 C：人员、Session、Workspace、机器和设备占用映射](../assets/ai-infra-agent-developer-platform-srs/scenario-resource-occupancy.svg)
 
 **场景 D：处理异常 Session 和资源回收**
 
@@ -94,12 +100,16 @@
 - 操作：查看事件时间线和排队/故障原因；通知负责人；在授权范围内请求成员接管、申请暂停/终止 Session、停止 Workspace 或回收资源。
 - 结果：问题有责任人、处理记录和审计；默认先通知/请求接管，强制终止或回收需具备专门权限并二次确认，避免误杀正在执行的长任务。
 
+![场景 D：异常 Session 管理与资源回收流程](../assets/ai-infra-agent-developer-platform-srs/scenario-abnormal-recovery.svg)
+
 **场景 E：团队工作量与资源效率分析**
 
 - 角色：团队负责人、平台管理员。
 - 触发：查看日/周/月运营报表。
 - 操作：按成员、项目、Agent、硬件和资源池统计任务数、成功/失败数、平均执行时长、Session 活跃时长、GPU/NPU 分配时长与实际利用率、排队时长、闲置资源时长。
 - 结果：用于团队任务协调、资源池扩容/缩容、配额调整和研发效率分析。统计数据用于工作负载和资源效率分析，不应仅凭 Agent 在线时长直接评价个人绩效。
+
+![场景 E：团队工作量与资源效率分析](../assets/ai-infra-agent-developer-platform-srs/scenario-team-analytics.svg)
 
 ## 3. 产品范围与版本
 
