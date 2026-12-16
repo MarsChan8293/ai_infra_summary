@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+<title id="title">异常 Session 管理与资源回收流程</title><desc id="desc">管理者发现异常后先诊断和通知 Owner，优先恢复或人工接管；必要时经授权审批再停止任务和释放资源，所有操作留审计。</desc>
+<defs><style>
+.bg{fill:#f5f7fb}.box{fill:#fff;stroke:#cbd5e1;stroke-width:1.6}.blue{fill:#eff6ff;stroke:#93c5fd}.amber{fill:#fffbeb;stroke:#fcd34d}.red{fill:#fef2f2;stroke:#fca5a5}.green{fill:#ecfdf5;stroke:#86efac}.head{font:700 24px sans-serif;fill:#172033}.h{font:700 16px sans-serif;fill:#243247}.txt{font:14px sans-serif;fill:#334155}.small{font:12px sans-serif;fill:#64748b}.arrow{stroke:#64748b;stroke-width:2.2;fill:none;marker-end:url(#a)}.label{font:12px sans-serif;font-weight:700;fill:#475569}
+</style><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="#64748b"/></marker></defs>
+<rect width="1200" height="650" class="bg"/>
+<text x="36" y="48" class="head">异常 Session 与资源回收流程</text><text x="36" y="74" class="small">治理原则：先观察与通知，再恢复或接管；停止任务和释放设备必须有独立权限、二次确认和审计</text>
+<rect x="36" y="112" width="200" height="92" rx="10" class="box"/><text x="136" y="145" text-anchor="middle" class="h">异常信号</text><text x="136" y="171" text-anchor="middle" class="small">长时间无事件 / 阻塞</text><text x="136" y="190" text-anchor="middle" class="small">节点失联 / 租约超时</text>
+<path d="M236 158 H280" class="arrow"/>
+<rect x="284" y="112" width="200" height="92" rx="10" class="blue"/><text x="384" y="145" text-anchor="middle" class="h">管理者诊断</text><text x="384" y="171" text-anchor="middle" class="small">查看 Session 时间线</text><text x="384" y="190" text-anchor="middle" class="small">核对 Pod / Node / 指标</text>
+<path d="M484 158 H528" class="arrow"/>
+<rect x="532" y="112" width="200" height="92" rx="10" class="amber"/><text x="632" y="145" text-anchor="middle" class="h">通知 Owner</text><text x="632" y="171" text-anchor="middle" class="small">提醒原因与影响</text><text x="632" y="190" text-anchor="middle" class="small">请求接管 / 反馈</text>
+<path d="M732 158 H776" class="arrow"/>
+<polygon points="884,106 988,158 884,210 780,158" fill="#fff" stroke="#cbd5e1" stroke-width="1.6"/><text x="884" y="154" text-anchor="middle" class="h">Owner</text><text x="884" y="174" text-anchor="middle" class="h">响应？</text>
+<path d="M988 158 H1030" class="arrow"/><text x="1008" y="143" class="label">是</text>
+<rect x="1034" y="112" width="130" height="92" rx="10" class="green"/><text x="1099" y="145" text-anchor="middle" class="h">恢复执行</text><text x="1099" y="171" text-anchor="middle" class="small">继续 / 重试</text><text x="1099" y="190" text-anchor="middle" class="small">记录处理结果</text>
+<path d="M884 210 V270 H632 V300" class="arrow"/><text x="898" y="245" class="label">否 / 超过宽限期</text>
+<rect x="532" y="304" width="200" height="92" rx="10" class="amber"/><text x="632" y="337" text-anchor="middle" class="h">申请管理干预</text><text x="632" y="363" text-anchor="middle" class="small">说明原因 / 影响范围</text><text x="632" y="382" text-anchor="middle" class="small">选择暂停或停止</text>
+<path d="M532 350 H480" class="arrow"/>
+<polygon points="380,298 480,350 380,402 280,350" fill="#fff" stroke="#cbd5e1" stroke-width="1.6"/><text x="380" y="346" text-anchor="middle" class="h">权限与</text><text x="380" y="366" text-anchor="middle" class="h">二次确认</text>
+<path d="M280 350 H236" class="arrow"/><text x="253" y="334" class="label">拒绝</text>
+<rect x="36" y="304" width="200" height="92" rx="10" class="box"/><text x="136" y="337" text-anchor="middle" class="h">保持运行</text><text x="136" y="363" text-anchor="middle" class="small">通知 Owner / 升级处理</text><text x="136" y="382" text-anchor="middle" class="small">不自动杀进程</text>
+<path d="M380 402 V460 H532" class="arrow"/><text x="397" y="435" class="label">通过</text>
+<rect x="536" y="430" width="200" height="92" rx="10" class="red"/><text x="636" y="463" text-anchor="middle" class="h">暂停 / 停止任务</text><text x="636" y="489" text-anchor="middle" class="small">确认 Agent 与 Pod 状态</text><text x="636" y="508" text-anchor="middle" class="small">保护日志和产物</text>
+<path d="M736 476 H780" class="arrow"/>
+<rect x="784" y="430" width="180" height="92" rx="10" class="blue"/><text x="874" y="463" text-anchor="middle" class="h">释放资源租约</text><text x="874" y="489" text-anchor="middle" class="small">确认设备已无任务</text><text x="874" y="508" text-anchor="middle" class="small">释放 Reservation</text>
+<path d="M964 476 H1008" class="arrow"/>
+<rect x="1012" y="430" width="152" height="92" rx="10" class="green"/><text x="1088" y="463" text-anchor="middle" class="h">审计闭环</text><text x="1088" y="489" text-anchor="middle" class="small">操作者 / 原因</text><text x="1088" y="508" text-anchor="middle" class="small">前后状态 / 结果</text>
+<rect x="36" y="560" width="1128" height="54" rx="9" fill="#fff" stroke="#d9e1ec"/><text x="60" y="583" class="txt">关键保护：Session 无输出不等于进程失效；设备已分配不等于可以直接回收。</text><text x="60" y="602" class="small">自动回收必须满足策略条件、Owner 通知、宽限期、状态核验及可追溯审计；节点失联时应先标记未知并执行隔离策略。</text>
+</svg>
