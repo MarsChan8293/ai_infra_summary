@@ -108,6 +108,9 @@
 
 ## 4. 总体逻辑架构
 
+![AI Infra Developer Platform 逻辑架构](../assets/ai-infra-agent-developer-platform-srs/architecture.svg)
+
+
 | 层级 | 核心模块 | 职责 |
 |---|---|---|
 | 交互入口 | Web、桌面端、飞书 Bot、CLI/API | 任务发起、Session 操作、通知、审批 |
