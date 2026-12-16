@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">AI Infra Developer Platform logical architecture</title>
+<desc id="desc">Layered architecture showing Feishu, Web and CLI entry points, team control plane, Agent orchestration, Workspace control, resource scheduling, execution plane and heterogeneous Ascend, NVIDIA and AMD or PPU infrastructure.</desc>
+<defs><style>
+.bg{fill:#fff}.panel{stroke-width:2;rx:14}.t{font: bold 25px sans-serif;fill:#172033}.h{font:bold 19px sans-serif;fill:#172033}.s{font:16px sans-serif;fill:#273449}.note{font:14px sans-serif;fill:#475569}.arrow{stroke:#475569;stroke-width:3;fill:none;marker-end:url(#a)}
+</style><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="#475569"/></marker></defs>
+<rect class="bg" width="1200" height="900"/>
+<text x="600" y="42" text-anchor="middle" class="t">AI Infra Developer Platform — Logical Architecture</text>
+<rect x="55" y="70" width="1090" height="105" fill="#eaf2ff" stroke="#2563eb" class="panel"/>
+<text x="600" y="102" text-anchor="middle" class="h">L1 · Interaction &amp; Collaboration Entry</text>
+<g class="s" text-anchor="middle"><rect x="105" y="120" width="250" height="38" rx="8" fill="#fff" stroke="#8bb5ef"/><text x="230" y="145">Web / Desktop Workbench</text><rect x="475" y="120" width="250" height="38" rx="8" fill="#fff" stroke="#8bb5ef"/><text x="600" y="145">Feishu Bot / Approval Cards</text><rect x="845" y="120" width="250" height="38" rx="8" fill="#fff" stroke="#8bb5ef"/><text x="970" y="145">CLI / REST API</text></g>
+<path d="M600 175 V205" class="arrow"/>
+<rect x="55" y="210" width="1090" height="125" fill="#e8f7f3" stroke="#0d9488" class="panel"/>
+<text x="600" y="243" text-anchor="middle" class="h">L2 · Team Control Plane</text>
+<g class="s" text-anchor="middle"><rect x="85" y="265" width="190" height="48" rx="8" fill="#fff" stroke="#75b9a9"/><text x="180" y="294">Organization / RBAC</text><rect x="305" y="265" width="190" height="48" rx="8" fill="#fff" stroke="#75b9a9"/><text x="400" y="294">Agent Pool / Registry</text><rect x="525" y="265" width="190" height="48" rx="8" fill="#fff" stroke="#75b9a9"/><text x="620" y="294">Task / Queue / Workflow</text><rect x="745" y="265" width="190" height="48" rx="8" fill="#fff" stroke="#75b9a9"/><text x="840" y="294">Session Gateway</text><rect x="965" y="265" width="150" height="48" rx="8" fill="#fff" stroke="#75b9a9"/><text x="1040" y="294">Audit / Policy</text></g>
+<path d="M600 335 V365" class="arrow"/>
+<rect x="55" y="370" width="1090" height="105" fill="#f3edff" stroke="#8b5cf6" class="panel"/>
+<text x="600" y="402" text-anchor="middle" class="h">L3 · Agent Orchestration &amp; Workspace Control</text>
+<g class="s" text-anchor="middle"><rect x="100" y="420" width="285" height="40" rx="8" fill="#fff" stroke="#b7a0ed"/><text x="242" y="446">Agent Adapters · Claude / Codex / OpenCode / DSH</text><rect x="455" y="420" width="285" height="40" rx="8" fill="#fff" stroke="#b7a0ed"/><text x="597" y="446">Workspace Controller · Image / Volume / Network</text><rect x="810" y="420" width="285" height="40" rx="8" fill="#fff" stroke="#b7a0ed"/><text x="952" y="446">Runtime Registry · SSH / Daemon / K8s</text></g>
+<path d="M600 475 V505" class="arrow"/>
+<rect x="55" y="510" width="1090" height="110" fill="#fff4e6" stroke="#c0841a" class="panel"/>
+<text x="600" y="543" text-anchor="middle" class="h">L4 · Resource Scheduling &amp; Reservation</text>
+<g class="s" text-anchor="middle"><rect x="100" y="560" width="220" height="43" rx="8" fill="#fff" stroke="#d7a85a"/><text x="210" y="587">Placement / Hardware Profile</text><rect x="350" y="560" width="220" height="43" rx="8" fill="#fff" stroke="#d7a85a"/><text x="460" y="587">Quota / Queue / Lease</text><rect x="600" y="560" width="220" height="43" rx="8" fill="#fff" stroke="#d7a85a"/><text x="710" y="587">Volcano / Kueue</text><rect x="850" y="560" width="220" height="43" rx="8" fill="#fff" stroke="#d7a85a"/><text x="960" y="587">HAMi / Device Plugins</text></g>
+<path d="M600 620 V650" class="arrow"/>
+<rect x="55" y="655" width="1090" height="105" fill="#edf2f7" stroke="#64748b" class="panel"/>
+<text x="600" y="687" text-anchor="middle" class="h">L5 · Execution Plane</text>
+<g class="s" text-anchor="middle"><rect x="105" y="705" width="280" height="38" rx="8" fill="#fff" stroke="#94a3b8"/><text x="245" y="730">Kubernetes Pods / Jobs / Sandbox</text><rect x="460" y="705" width="280" height="38" rx="8" fill="#fff" stroke="#94a3b8"/><text x="600" y="730">Physical Machine Runtime Daemon</text><rect x="815" y="705" width="280" height="38" rx="8" fill="#fff" stroke="#94a3b8"/><text x="955" y="730">Agent CLI / PTY / Tool Processes</text></g>
+<path d="M600 760 V790" class="arrow"/>
+<g class="s" text-anchor="middle"><rect x="75" y="795" width="310" height="65" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="230" y="823" class="h">Ascend NPU</text><text x="230" y="846" class="note">Device Plugin / CANN / NPU resources</text><rect x="445" y="795" width="310" height="65" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="600" y="823" class="h">NVIDIA GPU</text><text x="600" y="846" class="note">Device Plugin / CUDA / GPU resources</text><rect x="815" y="795" width="310" height="65" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="970" y="823" class="h">AMD / PPU / Other</text><text x="970" y="846" class="note">Provider Adapter / device capability profile</text></g>
+</svg>
