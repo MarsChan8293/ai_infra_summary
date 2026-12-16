@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">机器与 GPU NPU 资源占用映射示意图</title><desc id="desc">以成员、Session、Workspace、Pod、机器和设备为主线展示资源占用关系，支持正向追踪和反向查询。</desc>
+<defs><style>
+.bg{fill:#f5f7fb}.panel{fill:#fff;stroke:#d9e1ec;stroke-width:1.5}.head{font:700 24px sans-serif;fill:#172033}.h{font:700 16px sans-serif;fill:#243247}.txt{font:14px sans-serif;fill:#334155}.small{font:12px sans-serif;fill:#64748b}.tiny{font:11px sans-serif;fill:#64748b}.col{fill:#eef2ff;stroke:#c7d2fe}.owner{fill:#eff6ff;stroke:#bfdbfe}.sess{fill:#f5f3ff;stroke:#ddd6fe}.ws{fill:#ecfeff;stroke:#a5f3fc}.node{fill:#f8fafc;stroke:#cbd5e1}.dev{fill:#ecfdf5;stroke:#a7f3d0}.arrow{stroke:#64748b;stroke-width:2;fill:none;marker-end:url(#arr)}.dash{stroke-dasharray:6 5}
+</style><marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="#64748b"/></marker></defs>
+<rect width="1200" height="760" class="bg"/>
+<text x="36" y="48" class="head">机器与 GPU / NPU 资源占用关系</text><text x="36" y="74" class="small">同一份关联数据支持「从人员查机器」和「从机器反查使用者」</text>
+<rect x="36" y="100" width="1128" height="54" rx="9" fill="#fff" stroke="#d9e1ec"/>
+<text x="60" y="133" class="txt">组织：AI Infra 研发部</text><text x="320" y="133" class="txt">团队：推理引擎组</text><text x="590" y="133" class="txt">资源池：Ascend-A3 / NVIDIA-H800</text><text x="1020" y="133" class="small">筛选：全部成员⌄</text>
+<g>
+<rect x="36" y="180" width="200" height="45" rx="8" class="col"/><text x="136" y="208" text-anchor="middle" class="h">成员 / Owner</text>
+<rect x="270" y="180" width="200" height="45" rx="8" class="col"/><text x="370" y="208" text-anchor="middle" class="h">Agent Session</text>
+<rect x="504" y="180" width="200" height="45" rx="8" class="col"/><text x="604" y="208" text-anchor="middle" class="h">Workspace / Pod</text>
+<rect x="738" y="180" width="200" height="45" rx="8" class="col"/><text x="838" y="208" text-anchor="middle" class="h">机器 / Node</text>
+<rect x="972" y="180" width="192" height="45" rx="8" class="col"/><text x="1068" y="208" text-anchor="middle" class="h">GPU / NPU 设备</text>
+</g>
+<g class="arrow"><path d="M236 310 H265"/><path d="M470 310 H499"/><path d="M704 310 H733"/><path d="M938 310 H967"/><path d="M236 465 H265"/><path d="M470 465 H499"/><path d="M704 465 H733"/><path d="M938 465 H967"/></g>
+<g>
+<rect x="48" y="260" width="176" height="100" rx="9" class="owner"/><text x="64" y="287" class="h">张工</text><text x="64" y="311" class="small">研发工程师</text><text x="64" y="339" class="tiny">Team：推理引擎组</text>
+<rect x="282" y="260" width="176" height="100" rx="9" class="sess"/><text x="298" y="287" class="h">S-0318</text><text x="298" y="311" class="small">DeepSeek V4 算子适配</text><text x="298" y="339" class="tiny">Running · Codex</text>
+<rect x="516" y="260" width="176" height="100" rx="9" class="ws"/><text x="532" y="287" class="h">ws-a3-12</text><text x="532" y="311" class="small">Pod / container-01</text><text x="532" y="339" class="tiny">独占测试 Workspace</text>
+<rect x="750" y="260" width="176" height="100" rx="9" class="node"/><text x="766" y="287" class="h">A3-12</text><text x="766" y="311" class="small">K8s Node · Ready</text><text x="766" y="339" class="tiny">ResourcePool：A3</text>
+<rect x="984" y="250" width="168" height="120" rx="9" class="dev"/><text x="1000" y="277" class="h">Ascend NPU</text><text x="1000" y="301" class="small">卡 0–7 · 已分配 8</text><text x="1000" y="326" class="small">实际利用率 72%</text><rect x="1000" y="339" width="136" height="9" rx="4" fill="#d1fae5"/><rect x="1000" y="339" width="98" height="9" rx="4" fill="#0d9488"/>
+<rect x="48" y="415" width="176" height="100" rx="9" class="owner"/><text x="64" y="442" class="h">李工</text><text x="64" y="466" class="small">性能工程师</text><text x="64" y="494" class="tiny">Team：推理引擎组</text>
+<rect x="282" y="415" width="176" height="100" rx="9" class="sess"/><text x="298" y="442" class="h">S-0321</text><text x="298" y="466" class="small">MLA Kernel Benchmark</text><text x="298" y="494" class="tiny">Running · Claude</text>
+<rect x="516" y="415" width="176" height="100" rx="9" class="ws"/><text x="532" y="442" class="h">ws-h800-02</text><text x="532" y="466" class="small">Pod / container-02</text><text x="532" y="494" class="tiny">共享开发 Workspace</text>
+<rect x="750" y="415" width="176" height="100" rx="9" class="node"/><text x="766" y="442" class="h">H800-02</text><text x="766" y="466" class="small">K8s Node · Ready</text><text x="766" y="494" class="tiny">ResourcePool：H800</text>
+<rect x="984" y="405" width="168" height="120" rx="9" class="dev"/><text x="1000" y="432" class="h">NVIDIA GPU</text><text x="1000" y="456" class="small">卡 0–3 · 配额 4</text><text x="1000" y="481" class="small">实际利用率 38%</text><rect x="1000" y="494" width="136" height="9" rx="4" fill="#d1fae5"/><rect x="1000" y="494" width="52" height="9" rx="4" fill="#2563eb"/>
+</g>
+<rect x="36" y="555" width="1128" height="130" rx="11" class="panel"/>
+<text x="60" y="586" class="h">设备级占用明细（分配与实际使用必须分开展示）</text>
+<g class="small"><text x="60" y="619">设备</text><text x="270" y="619">分配对象</text><text x="500" y="619">分配模式</text><text x="680" y="619">已分配资源</text><text x="860" y="619">实际利用率</text><text x="1030" y="619">Lease 到期</text></g>
+<line x1="58" y1="630" x2="1140" y2="630" stroke="#e2e8f0"/>
+<g class="txt"><text x="60" y="655">A3-12 / NPU 0–7</text><text x="270" y="655">张工 · S-0318</text><text x="500" y="655">独占</text><text x="680" y="655">8 / 8 卡</text><text x="860" y="655">72% · HBM 61%</text><text x="1030" y="655">11:30</text></g>
+<text x="36" y="721" class="small">反向查询示例：点击 A3-12 或 NPU 设备，可列出 Owner、Session、Workspace、Pod、Reservation 和租约；无采样数据时显示「未知/过期」，不能显示为 0%。</text>
+</svg>
