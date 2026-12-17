@@ -4,6 +4,19 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 
 归档规范：[AGENTS.md](AGENTS.md)（完整技术分析、可编辑 SVG、原始数据、证据边界）。
 
+### DeepSeek-V4.1-Flash：PCIe 多卡并行通信与 128K / 50 并发 TTFT 预算（2026-12-17）
+
+**[阅读完整通信推导、Decode 延迟与带宽预算](docs/deepseek-v41-flash-pcie-parallelism.md)**
+
+![双 PCIe Switch 拓扑与通信路径](assets/deepseek-v41-flash-pcie-parallelism/topology.svg)
+
+- 覆盖四卡64K与八卡128K的 TP、EP、PP 和混合并行；明确 CED、mHC、MXFP8 Dispatch、Rank 去重、跨 Stage KV Relay 的计算口径。
+- 50个128K冷请求同时到达、TTFT≤20s：普通EP8约66.8 GB/s每卡单向、9.54 GB/s每有向卡对、152.7 GB/s跨Switch单向；单个50 GB/s上行链路仅通信约61s。
+- PP2×TP4可降低跨Switch流量，但组内TP及CED负载失衡仍可能限制SLO；单并发Decode延迟采用理论权重访存与集合通信模型。
+- 给出算力预算、缓存命中敏感性、版本限制及实机验收矩阵。[带宽图](assets/deepseek-v41-flash-pcie-parallelism/bandwidth.svg) · [CSV数据](assets/deepseek-v41-flash-pcie-parallelism/bandwidth.csv)。
+
+> 理论估算，未完成目标机器实测；不将并发显存容量等同于冷启动TTFT达标。
+
 ### AI Infra Agent Developer Platform：软件需求规格说明书（2026-12-16）
 
 **[阅读 SRS V1.0：团队协作、飞书入口、共享 Session、Kubernetes Workspace 与异构算力调度](docs/ai-infra-agent-developer-platform-srs-2026-12-16.md)**
