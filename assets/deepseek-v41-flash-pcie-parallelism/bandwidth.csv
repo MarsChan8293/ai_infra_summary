@@ -1,0 +1,8 @@
+strategy,total_GiB_per_request,rank_send_GiB_per_request,logical_pair_GiB_per_request,system_GBps_50_20s,rank_send_GBps_50_20s,pair_GBps_50_20s,cross_switch_one_direction_GBps_50_20s,pair_semantics
+TP8,700.68,87.59,87.59,1880.88,235.11,235.11,235.11,ring neighbor
+EP8 BF16,262.76,32.84,4.69,705.33,88.17,12.60,201.52,all peers
+EP8 MXFP8,199.12,24.89,3.56,534.51,66.81,9.54,152.72,all peers
+EP8 MXFP8 dedup,146.34,18.29,2.61,392.83,49.10,7.01,112.24,all peers
+PP2 x TP4,305.29,,,819.51,,,13.42,stage boundary
+PP4 x TP2,110.10,,,295.55,,,13.42,stage boundary
+PP8,20.01,5.00,5.00,53.73,13.42,13.42,13.42,adjacent stage
