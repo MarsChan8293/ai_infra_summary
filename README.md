@@ -4,6 +4,19 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 
 归档规范：[AGENTS.md](AGENTS.md)（完整技术分析、可编辑 SVG、原始数据、证据边界）。
 
+### GPUWorks：轻量异构推理管理平台调研与三方选型（2026-12-17）
+
+**[阅读完整历史需求映射、M×H×E、单机 KV、PD 调度、MCP 与产品建议](docs/gpuworks-inference-platform-research-2026-12-17.md)**
+
+![统一推理管理平台建议架构](assets/gpuworks-inference-platform-research/architecture.svg)
+
+- 对比原生 vLLM 脚本、GPUWorks、llm-d、MindIE-Motor；区分单机管理、部署调度和运行时调度。
+- 重点拆解 Catalog/Starlark、Day0 模板回收、显存账本、dGPU/Sleep、KV Backend、网络权重分发、Benchmark、Trace、MCP。
+- v26.12 明确边界：无负载驱动伸缩，MCP 只读，LMCache 单节点实例、PD 仅 P 侧；全局精确 KV 路由和异构 PD 仍需补齐。
+- 建议 GPUWorks 作为通用管理面参考，llm-d / Motor 作为集群运行时参考；按已有硬件给出 PoC 验收。[KV 架构图](assets/gpuworks-inference-platform-research/kv-routing.svg) · [能力评分 SVG](assets/gpuworks-inference-platform-research/capability-scores.svg) · [CSV](assets/gpuworks-inference-platform-research/capability-scores.csv)。
+
+> 官方文档和历史讨论归档，未完成逐文件源码审计及目标硬件实测；评分为主观工程评估。
+
 ### DeepSeek-V4.1-Flash：PCIe 多卡并行通信与 128K / 50 并发 TTFT 预算（2026-12-17）
 
 **[阅读完整通信推导、Decode 延迟与带宽预算](docs/deepseek-v41-flash-pcie-parallelism.md)**
