@@ -4,6 +4,13 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 
 归档规范：[AGENTS.md](AGENTS.md)（完整技术分析、可编辑 SVG、原始数据、证据边界）。
 
+### 昇腾950PR × 128台视频生成集群：MiniMax H3 与 MAGI-2 独立部署方案（2026-12-18）
+
+- **[MiniMax H3：组网、4+4/8卡实例、FlashGen4、吞吐交叉点与验收](docs/ascend-950pr-minimax-h3-deployment-128nodes.md)**。
+- **[MAGI-2：114B Preview 与480B正式版、Head Parallel、显存和跨机网络预算](docs/ascend-950pr-magi-2-deployment-128nodes.md)**。
+- [H3 组网图](assets/ascend-950pr-video-inference/h3-topology.svg) · [MAGI-2 组网图](assets/ascend-950pr-video-inference/magi-topology.svg) · [统一控制面](assets/ascend-950pr-video-inference/control-plane.svg) · [H3 benchmark CSV](assets/ascend-950pr-video-inference/h3-benchmark.csv)。
+- 8×84GB/台、1024卡为规划假设；H3公开数据与集群产能推算分离；MAGI-2正式版权重/适配未确认，跨机配置仅为容量规划。共享资源初始64/32/16/16台，按真实负载调整。
+
 ### GPUWorks：轻量异构推理管理平台调研与三方选型（2026-12-17）
 
 **[阅读完整历史需求映射、M×H×E、单机 KV、PD 调度、MCP 与产品建议](docs/gpuworks-inference-platform-research-2026-12-17.md)**

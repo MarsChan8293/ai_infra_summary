@@ -1,0 +1,5 @@
+per_card_line_gbps,efficiency,per_card_effective_GBps,per_card_cross_GB,serial_seconds
+100,0.8,10,176.160768,17.6160768
+200,0.8,20,176.160768,8.8080384
+400,0.8,40,176.160768,4.4040192
+800,0.8,80,176.160768,2.2020096
