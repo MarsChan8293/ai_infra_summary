@@ -24,6 +24,18 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 
 > 官方文档和历史讨论归档，未完成逐文件源码审计及目标硬件实测；评分为主观工程评估。
 
+### DeepSeek-V4.1-Flash：2×950PR + 2×950DT 的 2P1D 异构 PD 部署（2026-12-18）
+
+**[阅读完整组网、部署参数、DP16/EP16 Decode、Proxy 汇聚及验证清单](docs/ascend-950pr-950dt-deepseek-v41-2p1d-pd-deployment.md)**
+
+![2P1D topology](assets/ascend-950pr-950dt-deepseek-v41-2p1d/topology.svg)
+
+- 两台 950PR 分别运行独立 Prefill DP8/TP1/EP8；两台 950DT 组成一个 Decode DP16/TP1/EP16 服务组。
+- 单一 PD Proxy 汇聚两个 Prefill 后端（共 16 个 API Endpoint）和一个 Decode 后端（共 16 个 API Endpoint）；P→D 使用 MooncakeConnectorV2，数据面走 UB Super Plane/HIXL。
+- 方案依据 vLLM-Ascend DeepSeek-V4.1-Flash 950DT Wide EP 扩展；950PR 模型支持及双 Producer → 单 DP16 Decode 组合仍需专项验证，不标记为官方已验证。
+
+> 目标拓扑设计，非四机实测报告；先验收 950PR Prefill 和多 Producer KV 握手，再做性能压测。
+
 ### DeepSeek-V4.1-Flash：PCIe 多卡并行通信与 128K / 50 并发 TTFT 预算（2026-12-17）
 
 **[阅读完整通信推导、Decode 延迟与带宽预算](docs/deepseek-v41-flash-pcie-parallelism.md)**
