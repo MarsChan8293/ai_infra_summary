@@ -56,8 +56,8 @@
 <text x="1025" y="407" text-anchor="middle" font-size="13" font-weight="700" fill="#65508d">D Pool · 16 endpoints</text>
 <path d="M900 423V458H455V490" class="control"/>
 <path d="M900 423V458H1345V490" class="control"/>
-<text x="455" y="480" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">P 选择 / 路由</text>
-<text x="1345" y="480" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">D 选择 / 路由</text>
+<text x="365" y="480" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">P 选择 / 路由</text>
+<text x="1435" y="480" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">D 选择 / 路由</text>
 
 <!-- Prefill pool -->
 <rect x="70" y="500" width="800" height="390" rx="24" fill="url(#pfill)" stroke="#6a9dce" stroke-width="2.2"/>
