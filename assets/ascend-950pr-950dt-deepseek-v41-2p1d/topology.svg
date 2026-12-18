@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+<marker id="arr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#176B87"/></marker>
+<marker id="arr2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#64748b"/></marker>
+<style>
+text{font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;fill:#172033}
+.h1{font-size:32px;font-weight:700}.sub{font-size:18px;fill:#475569}.h2{font-size:22px;font-weight:700}.h3{font-size:19px;font-weight:700}.b{font-size:16px}.s{font-size:14px;fill:#475569}
+.p{fill:#e8f3fb;stroke:#26769a;stroke-width:2.5;rx:16}.d{fill:#eaf5ed;stroke:#44875b;stroke-width:2.5;rx:16}.g{fill:#f3effb;stroke:#795aa8;stroke-width:2.5;rx:16}.net{fill:#eef6f8;stroke:#176b87;stroke-width:2;rx:16}.warn{fill:#fff7e7;stroke:#c18a2b;stroke-width:1.8;rx:12}.group{fill:#fafcff;stroke:#cbd5e1;stroke-width:2;stroke-dasharray:9 7;rx:20}
+.line{fill:none;stroke:#176b87;stroke-width:4;marker-end:url(#arr)}.dash{fill:none;stroke:#64748b;stroke-width:2.5;stroke-dasharray:8 7;marker-end:url(#arr2)}
+</style></defs>
+<rect width="1600" height="1000" fill="#fff"/>
+<text x="64" y="62" class="h1">DeepSeek-V4.1-Flash｜2P1D 异构 PD 部署</text>
+<text x="64" y="96" class="sub">2 台 950PR 各自运行 Prefill DP8；2 台 950DT 组成一个 Decode DP16 / TP1 / EP16 服务组。</text>
+<rect x="520" y="130" width="560" height="84" class="g"/>
+<text x="800" y="164" text-anchor="middle" class="h2">API Gateway / PD Proxy</text>
+<text x="800" y="192" text-anchor="middle" class="b">统一入口｜P 池 16 个 API Endpoint｜D 池 16 个 API Endpoint</text>
+<rect x="55" y="270" width="690" height="420" class="group"/>
+<text x="85" y="310" class="h2">Prefill Pool｜2 × 950PR（两个独立 Prefill 后端）</text>
+<rect x="100" y="365" width="275" height="220" class="p"/>
+<text x="237" y="405" text-anchor="middle" class="h3">P0｜950PR</text>
+<text x="237" y="442" text-anchor="middle" class="b">8 NPU｜DP8 / TP1 / EP8</text>
+<text x="237" y="476" text-anchor="middle" class="b">API 7100–7107</text>
+<text x="237" y="510" text-anchor="middle" class="b">Mooncake Producer</text>
+<text x="237" y="544" text-anchor="middle" class="s">独立 DP Master：P0_IP</text>
+<rect x="425" y="365" width="275" height="220" class="p"/>
+<text x="562" y="405" text-anchor="middle" class="h3">P1｜950PR</text>
+<text x="562" y="442" text-anchor="middle" class="b">8 NPU｜DP8 / TP1 / EP8</text>
+<text x="562" y="476" text-anchor="middle" class="b">API 7100–7107</text>
+<text x="562" y="510" text-anchor="middle" class="b">Mooncake Producer</text>
+<text x="562" y="544" text-anchor="middle" class="s">独立 DP Master：P1_IP</text>
+<text x="400" y="630" text-anchor="middle" class="s">P0 / P1 不组成跨机 DP16；分别运行独立 Prefill DP8 服务</text>
+<rect x="855" y="270" width="690" height="420" class="group"/>
+<text x="885" y="310" class="h2">Decode Pool｜2 × 950DT（一个全局 Decode 服务组）</text>
+<rect x="900" y="365" width="275" height="220" class="d"/>
+<text x="1037" y="405" text-anchor="middle" class="h3">D0｜950DT</text>
+<text x="1037" y="442" text-anchor="middle" class="b">8 NPU｜DP Rank 0–7</text>
+<text x="1037" y="476" text-anchor="middle" class="b">API 7100–7107</text>
+<text x="1037" y="510" text-anchor="middle" class="b">Mooncake Consumer</text>
+<text x="1037" y="544" text-anchor="middle" class="s">DP Master：D0_IP</text>
+<rect x="1225" y="365" width="275" height="220" class="d"/>
+<text x="1362" y="405" text-anchor="middle" class="h3">D1｜950DT</text>
+<text x="1362" y="442" text-anchor="middle" class="b">8 NPU｜DP Rank 8–15</text>
+<text x="1362" y="476" text-anchor="middle" class="b">API 7100–7107</text>
+<text x="1362" y="510" text-anchor="middle" class="b">Mooncake Consumer</text>
+<text x="1362" y="544" text-anchor="middle" class="s">加入 D0 的全局 DP 组</text>
+<text x="1200" y="630" text-anchor="middle" class="h3">全局 DP16 / TP1 / EP16（一个 Decode 引擎）</text>
+<path d="M650 214 L400 350" class="dash"/><path d="M950 214 L1200 350" class="dash"/>
+<text x="800" y="250" text-anchor="middle" class="s">HTTP / API 控制路径</text>
+<path d="M375 480 C620 480 740 750 900 750" class="line"/>
+<path d="M700 520 C800 520 830 750 900 750" class="line"/>
+<path d="M900 750 L1120 750" class="line"/>
+<text x="800" y="725" text-anchor="middle" class="h3">MooncakeConnectorV2：P0 / P1 → 同一 DP16 Decode 池</text>
+<rect x="250" y="805" width="1100" height="95" class="net"/>
+<text x="800" y="844" text-anchor="middle" class="h2">UB Super Plane / HIXL 数据面</text>
+<text x="800" y="875" text-anchor="middle" class="b">四台主机互通；KV 走 UB/HIXL/URMA，管理与 API 流量走独立以太网</text>
+<rect x="65" y="925" width="1470" height="48" class="warn"/>
+<text x="800" y="955" text-anchor="middle" class="s">证据边界：950DT DP16/EP16 有 DeepSeek-V4.1-Flash 官方扩展 Recipe；950PR Prefill 未列入该模型官方支持矩阵，2P→1D 多 Producer 组合需专项验证。</text>
+</svg>
