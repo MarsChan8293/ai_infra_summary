@@ -1,5 +1,7 @@
 # 推理基础设施架构
 
+<img width="1929" height="1065" alt="image" src="https://github.com/user-attachments/assets/74727e8c-ccd9-4a4c-89d8-771d608acedc" />
+
 ## 01　模型路由与智能网关
 
 **同一轮对话，应该等有缓存的实例，还是交给空闲实例？**
