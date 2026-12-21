@@ -4,6 +4,10 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 
 归档规范：[AGENTS.md](AGENTS.md)（完整技术分析、可编辑 SVG、原始数据、证据边界）。
 
+### 推理基础设施总体架构
+
+**[阅读完整架构：模型路由、分布式推理、KVCache、边缘推理、异构协同与 RSI](docs/AI_Infra_Arch.md)** · [总体架构 SVG](assets/ai-infra-arch/architecture-overview.svg)
+
 ### 昇腾950PR × 128台视频生成集群：MiniMax H3 与 MAGI-2 独立部署方案（2026-12-18）
 
 - **[MiniMax H3：组网、4+4/8卡实例、FlashGen4、吞吐交叉点与验收](docs/ascend-950pr-minimax-h3-deployment-128nodes.md)**。

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 830" width="1160" height="830" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<title id="title">推理基础设施总体架构</title>
+<desc id="desc">从 MaaS 产品与 API 接入、TokenOps 模型路由、数据中心分布式与边缘推理，到异构协同、推理引擎、算子与硬件。平台列用于展示目标适配方向，并非已验证支持矩阵。</desc>
+<rect x="0" y="0" width="1160" height="830" rx="16" fill="#f3f7fa" stroke="none" stroke-width="1.4"/>
+<text x="32" y="42" fill="#163552" font-size="27" font-weight="700" text-anchor="start">推理基础设施总体架构</text>
+<text x="32" y="70" fill="#536b80" font-size="17" font-weight="400" text-anchor="start">从 API 接入、模型路由，到推理引擎、算子与硬件</text>
+<rect x="28" y="90" width="148" height="70" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="102" y="119.78" fill="#163552" font-size="17" font-weight="650" text-anchor="middle">MaaS 产品与</text>
+<text x="102" y="141.78" fill="#163552" font-size="17" font-weight="550" text-anchor="middle">API 接入层</text>
+<rect x="190" y="90" width="942" height="70" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<rect x="202" y="102" width="222" height="46" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="313" y="130.78" fill="#3065ae" font-size="17" font-weight="650" text-anchor="middle">API Gateway</text>
+<rect x="434" y="102" width="222" height="46" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="545" y="130.78" fill="#3065ae" font-size="17" font-weight="650" text-anchor="middle">身份与租户</text>
+<rect x="666" y="102" width="222" height="46" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="777" y="130.78" fill="#3065ae" font-size="17" font-weight="650" text-anchor="middle">模型服务目录</text>
+<rect x="898" y="102" width="222" height="46" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="1009" y="130.78" fill="#3065ae" font-size="17" font-weight="650" text-anchor="middle">请求治理</text>
+<rect x="28" y="174" width="148" height="70" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="102" y="203.78" fill="#163552" font-size="17" font-weight="650" text-anchor="middle">TokenOps</text>
+<text x="102" y="225.78" fill="#163552" font-size="17" font-weight="550" text-anchor="middle">模型路由</text>
+<rect x="190" y="174" width="942" height="70" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<rect x="202" y="186" width="177.2" height="46" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="290.6" y="214.44" fill="#3065ae" font-size="16" font-weight="650" text-anchor="middle">智能模型路由</text>
+<rect x="387.2" y="186" width="177.2" height="46" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="475.79999999999995" y="214.44" fill="#3065ae" font-size="16" font-weight="650" text-anchor="middle">策略与负载均衡</text>
+<rect x="572.4" y="186" width="177.2" height="46" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="661" y="214.44" fill="#3065ae" font-size="16" font-weight="650" text-anchor="middle">缓存感知路由</text>
+<rect x="757.5999999999999" y="186" width="177.2" height="46" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="846.1999999999999" y="214.44" fill="#3065ae" font-size="16" font-weight="650" text-anchor="middle">流量与用量管理</text>
+<rect x="942.8" y="186" width="177.2" height="46" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="1031.3999999999999" y="214.44" fill="#3065ae" font-size="16" font-weight="650" text-anchor="middle">容错与流量控制</text>
+<rect x="190" y="260" width="464" height="214" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="422" y="289" fill="#3065ae" font-size="20" font-weight="700" text-anchor="middle">数据中心分布式推理</text>
+<rect x="668" y="260" width="464" height="214" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="900" y="289" fill="#3065ae" font-size="20" font-weight="700" text-anchor="middle">边缘推理</text>
+<rect x="28" y="302" width="148" height="44" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="102" y="329.78" fill="#163552" font-size="17" font-weight="650" text-anchor="middle">调度</text>
+<rect x="202" y="302" width="141.33333333333334" height="44" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="272.6666666666667" y="329.44" fill="#3065ae" font-size="16" font-weight="650" text-anchor="middle">PD 动态调度</text>
+<rect x="351.33333333333337" y="302" width="141.33333333333334" height="44" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="422.00000000000006" y="329.44" fill="#3065ae" font-size="16" font-weight="650" text-anchor="middle">KV 感知调度</text>
+<rect x="500.6666666666667" y="302" width="141.33333333333334" height="44" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="571.3333333333334" y="329.44" fill="#3065ae" font-size="16" font-weight="650" text-anchor="middle">可观测性</text>
+<rect x="680" y="302" width="141.33333333333334" height="44" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="750.6666666666666" y="329.44" fill="#3065ae" font-size="16" font-weight="650" text-anchor="middle">权重加载加速</text>
+<rect x="829.3333333333334" y="302" width="141.33333333333334" height="44" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="900" y="329.44" fill="#3065ae" font-size="16" font-weight="650" text-anchor="middle">SSD KV 卸载</text>
+<rect x="978.6666666666667" y="302" width="141.33333333333334" height="44" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="1049.3333333333335" y="329.44" fill="#3065ae" font-size="16" font-weight="650" text-anchor="middle">推理快照恢复</text>
+<rect x="28" y="355" width="148" height="44" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="102" y="382.78" fill="#163552" font-size="17" font-weight="650" text-anchor="middle">加速</text>
+<rect x="202" y="355" width="141.33333333333334" height="44" rx="9" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="272.6666666666667" y="382.44" fill="#ab5516" font-size="16" font-weight="650" text-anchor="middle">推理性能调优</text>
+<rect x="351.33333333333337" y="355" width="141.33333333333334" height="44" rx="9" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="422.00000000000006" y="382.44" fill="#ab5516" font-size="16" font-weight="650" text-anchor="middle">RSI 集群自进化</text>
+<rect x="500.6666666666667" y="355" width="141.33333333333334" height="44" rx="9" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="571.3333333333334" y="382.44" fill="#ab5516" font-size="16" font-weight="650" text-anchor="middle">故障自愈</text>
+<rect x="680" y="355" width="141.33333333333334" height="44" rx="9" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="750.6666666666666" y="382.44" fill="#ab5516" font-size="16" font-weight="650" text-anchor="middle">模型量化与压缩</text>
+<rect x="829.3333333333334" y="355" width="141.33333333333334" height="44" rx="9" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="900" y="382.44" fill="#ab5516" font-size="16" font-weight="650" text-anchor="middle">单机 RSI 自进化</text>
+<rect x="978.6666666666667" y="355" width="141.33333333333334" height="44" rx="9" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="1049.3333333333335" y="382.44" fill="#ab5516" font-size="16" font-weight="650" text-anchor="middle">投机解码</text>
+<rect x="28" y="408" width="148" height="52" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="102" y="439.78" fill="#163552" font-size="17" font-weight="650" text-anchor="middle">KVCache 存储</text>
+<rect x="202" y="408" width="216" height="52" rx="9" fill="#d4eee7" stroke="none" stroke-width="1.4"/>
+<text x="310" y="439.44" fill="#087868" font-size="16" font-weight="650" text-anchor="middle">KVCache 池化</text>
+<rect x="426" y="408" width="216" height="52" rx="9" fill="#d4eee7" stroke="none" stroke-width="1.4"/>
+<text x="534" y="439.44" fill="#087868" font-size="16" font-weight="650" text-anchor="middle">KVCache 传输</text>
+<rect x="680" y="408" width="216" height="52" rx="9" fill="#d4eee7" stroke="none" stroke-width="1.4"/>
+<text x="788" y="439.44" fill="#087868" font-size="16" font-weight="650" text-anchor="middle">KVCache 内存卸载</text>
+<rect x="904" y="408" width="216" height="52" rx="9" fill="#d4eee7" stroke="none" stroke-width="1.4"/>
+<text x="1012" y="439.44" fill="#087868" font-size="16" font-weight="650" text-anchor="middle">KVCache SSD 卸载</text>
+<rect x="190" y="486" width="942" height="46" rx="9" fill="#d4eee7" stroke="none" stroke-width="1.4"/>
+<text x="661" y="515.8" fill="#087868" font-size="20" font-weight="650" text-anchor="middle">异构推理 · 跨芯片 KV 传输</text>
+<rect x="28" y="592" width="148" height="48" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="102" y="621.78" fill="#163552" font-size="17" font-weight="650" text-anchor="middle">推理引擎</text>
+<rect x="28" y="650" width="148" height="44" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="102" y="677.78" fill="#163552" font-size="17" font-weight="650" text-anchor="middle">算子</text>
+<rect x="28" y="704" width="148" height="60" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="102" y="739.78" fill="#163552" font-size="17" font-weight="650" text-anchor="middle">硬件</text>
+<rect x="190" y="546" width="216" height="232" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="298" y="575" fill="#163552" font-size="20" font-weight="700" text-anchor="middle">昇腾</text>
+<rect x="199" y="592" width="96.5" height="48" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="247.25" y="620.76" fill="#3065ae" font-size="14" font-weight="650" text-anchor="middle">vLLM-Ascend</text>
+<rect x="300.5" y="592" width="96.5" height="48" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="348.75" y="620.76" fill="#3065ae" font-size="14" font-weight="650" text-anchor="middle">DeepInfer</text>
+<rect x="199" y="650" width="198" height="44" rx="9" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="298" y="676.76" fill="#ab5516" font-size="14" font-weight="650" text-anchor="middle">CANN 算子</text>
+<rect x="199" y="704" width="96.5" height="60" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="247.25" y="729.26" fill="#163552" font-size="14" font-weight="650" text-anchor="middle">昇腾</text>
+<text x="247.25" y="748.26" fill="#163552" font-size="14" font-weight="550" text-anchor="middle">910B / 910C</text>
+<rect x="300.5" y="704" width="96.5" height="60" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="348.75" y="729.26" fill="#163552" font-size="14" font-weight="650" text-anchor="middle">昇腾</text>
+<text x="348.75" y="748.26" fill="#163552" font-size="14" font-weight="550" text-anchor="middle">950 / 960</text>
+<rect x="418" y="546" width="276" height="232" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="556" y="575" fill="#163552" font-size="20" font-weight="700" text-anchor="middle">TokenBox</text>
+<rect x="427" y="592" width="82.66666666666667" height="48" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="468.3333333333333" y="620.76" fill="#3065ae" font-size="14" font-weight="650" text-anchor="middle">vLLM-xpu</text>
+<rect x="514.6666666666666" y="592" width="82.66666666666667" height="48" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="556" y="620.76" fill="#3065ae" font-size="14" font-weight="650" text-anchor="middle">vLLM-xw</text>
+<rect x="602.3333333333334" y="592" width="82.66666666666667" height="48" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="643.6666666666667" y="620.76" fill="#3065ae" font-size="14" font-weight="650" text-anchor="middle">vLLM</text>
+<rect x="427" y="650" width="82.66666666666667" height="44" rx="9" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="468.3333333333333" y="676.76" fill="#ab5516" font-size="14" font-weight="650" text-anchor="middle">Intel 算子</text>
+<rect x="514.6666666666666" y="650" width="82.66666666666667" height="44" rx="9" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="556" y="676.76" fill="#ab5516" font-size="14" font-weight="650" text-anchor="middle">曦望算子</text>
+<rect x="602.3333333333334" y="650" width="82.66666666666667" height="44" rx="9" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="643.6666666666667" y="676.76" fill="#ab5516" font-size="14" font-weight="650" text-anchor="middle">CUDA 算子</text>
+<rect x="427" y="704" width="82.66666666666667" height="60" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="468.3333333333333" y="738.76" fill="#163552" font-size="14" font-weight="650" text-anchor="middle">Intel CRI</text>
+<rect x="514.6666666666666" y="704" width="82.66666666666667" height="60" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="556" y="738.76" fill="#163552" font-size="14" font-weight="650" text-anchor="middle">曦望 S3</text>
+<rect x="602.3333333333334" y="704" width="82.66666666666667" height="60" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="643.6666666666667" y="729.26" fill="#163552" font-size="14" font-weight="650" text-anchor="middle">RTX Pro</text>
+<text x="643.6666666666667" y="748.26" fill="#163552" font-size="14" font-weight="550" text-anchor="middle">5000</text>
+<rect x="706" y="546" width="220" height="232" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="816" y="575" fill="#163552" font-size="20" font-weight="700" text-anchor="middle">xpark</text>
+<rect x="715" y="592" width="98.5" height="48" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="764.25" y="620.76" fill="#3065ae" font-size="14" font-weight="650" text-anchor="middle">TensorFold</text>
+<rect x="818.5" y="592" width="98.5" height="48" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="867.75" y="620.76" fill="#3065ae" font-size="14" font-weight="650" text-anchor="middle">Llama.cpp</text>
+<rect x="715" y="650" width="98.5" height="44" rx="9" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="764.25" y="676.76" fill="#ab5516" font-size="14" font-weight="650" text-anchor="middle">CUDA 算子</text>
+<rect x="818.5" y="650" width="98.5" height="44" rx="9" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="867.75" y="676.76" fill="#ab5516" font-size="14" font-weight="650" text-anchor="middle">AMD 算子</text>
+<rect x="715" y="704" width="98.5" height="60" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="764.25" y="729.26" fill="#163552" font-size="14" font-weight="650" text-anchor="middle">FusionXpark</text>
+<text x="764.25" y="748.26" fill="#163552" font-size="14" font-weight="550" text-anchor="middle">GB10</text>
+<rect x="818.5" y="704" width="98.5" height="60" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="867.75" y="729.26" fill="#163552" font-size="14" font-weight="650" text-anchor="middle">FusionXpark</text>
+<text x="867.75" y="748.26" fill="#163552" font-size="14" font-weight="550" text-anchor="middle">M</text>
+<rect x="938" y="546" width="194" height="232" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="1035" y="575" fill="#163552" font-size="20" font-weight="700" text-anchor="middle">自研芯片</text>
+<rect x="947" y="592" width="176" height="48" rx="9" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="1035" y="620.76" fill="#3065ae" font-size="14" font-weight="650" text-anchor="middle">自研芯片推理引擎</text>
+<rect x="947" y="650" width="176" height="44" rx="9" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="1035" y="676.76" fill="#ab5516" font-size="14" font-weight="650" text-anchor="middle">自研芯片算子</text>
+<rect x="947" y="704" width="176" height="60" rx="9" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="1035" y="738.76" fill="#163552" font-size="14" font-weight="650" text-anchor="middle">自研芯片</text>
+<text x="32" y="807" fill="#536b80" font-size="16" font-weight="400" text-anchor="start">平台与组件为技术架构和适配方向示意；具体能力以模型、硬件、引擎组合的验证结果为准。</text>
+</svg>
