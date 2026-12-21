@@ -1,1 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#536b80"/></marker></defs><rect x="0" y="0" width="840" height="260" fill="#f3f7fa" rx="12"/><rect x="24" y="24" width="220" height="76" fill="#dce9fa" rx="8"/><text x="134.0" y="56" text-anchor="middle" fill="#3065ae" font-size="21" font-weight="600">模型 M × 硬件 H</text><text x="134.0" y="83" text-anchor="middle" fill="#536b80" font-size="17" font-weight="400">× 推理引擎 E</text><path d="M246 62h58" stroke="#536b80" fill="none" stroke-width="2.4" marker-end="url(#a)"/><rect x="310" y="24" width="220" height="76" fill="#dce9fa" rx="8"/><text x="420.0" y="56" text-anchor="middle" fill="#3065ae" font-size="21" font-weight="600">已验证配置</text><text x="420.0" y="83" text-anchor="middle" fill="#536b80" font-size="17" font-weight="400">版本 · 精度 · 并行度</text><path d="M532 62h58" stroke="#536b80" fill="none" stroke-width="2.4" marker-end="url(#a)"/><rect x="596" y="24" width="220" height="76" fill="#d4eee7" rx="8"/><text x="706.0" y="56" text-anchor="middle" fill="#087868" font-size="21" font-weight="600">资源池调度</text><text x="706.0" y="83" text-anchor="middle" fill="#536b80" font-size="17" font-weight="400">拓扑 · 容量 · 健康</text><path d="M706 101v54" stroke="#536b80" fill="none" stroke-width="2.4" marker-end="url(#a)"/><rect x="596" y="160" width="220" height="76" fill="#d4eee7" rx="8"/><text x="706.0" y="192" text-anchor="middle" fill="#087868" font-size="21" font-weight="600">实例组</text><text x="706.0" y="219" text-anchor="middle" fill="#536b80" font-size="17" font-weight="400">加载 · 预热 · 就绪</text><path d="M594 198h-61" stroke="#536b80" fill="none" stroke-width="2.4" marker-end="url(#a)"/><rect x="310" y="160" width="220" height="76" fill="#e2e9ef" rx="8"/><text x="420.0" y="192" text-anchor="middle" fill="#163552" font-size="21" font-weight="600">运行反馈</text><text x="420.0" y="219" text-anchor="middle" fill="#536b80" font-size="17" font-weight="400">队列 · 活跃序列</text><path d="M308 198h-61" stroke="#536b80" fill="none" stroke-width="2.4" marker-end="url(#a)"/><rect x="24" y="160" width="220" height="76" fill="#fae6d4" rx="8"/><text x="134.0" y="192" text-anchor="middle" fill="#ab5516" font-size="21" font-weight="600">调整实例</text><text x="134.0" y="219" text-anchor="middle" fill="#536b80" font-size="17" font-weight="400">扩缩容 · 故障重建</text><path d="M134 159V130H560V62H592" stroke="#536b80" fill="none" stroke-width="2.4" marker-end="url(#a)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="792" viewBox="0 0 1160 792" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">分布式推理框架的控制与运行架构</title>
+<desc id="desc">模型、引擎和硬件共同决定可部署的配置。集群控制器根据运行反馈隔离故障域，独立调整 Prefill 和 Decode 容量，补建故障实例并验证服务。运行面只向就绪实例分派请求，P 向 D 交接有效 KV。</desc>
+<defs>
+<marker id="control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3065ae"/></marker>
+<marker id="feedback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536b80"/></marker>
+<marker id="data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087868"/></marker>
+</defs>
+<rect x="0" y="0" width="1160" height="792" rx="16" fill="#f3f7fa" stroke="none" stroke-width="1.4"/>
+<text x="580" y="40" text-anchor="middle" font-size="26" font-weight="700" fill="#163552">分布式推理框架的控制与运行架构</text>
+<g id="deployment-options">
+<rect x="28" y="64" width="360" height="86" rx="10" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="208" y="99" text-anchor="middle" font-size="22" font-weight="700" fill="#3065ae">M 个模型</text>
+<text x="208" y="130" text-anchor="middle" font-size="18" font-weight="500" fill="#163552">DeepSeek · GLM · Qwen</text>
+<rect x="400" y="64" width="360" height="86" rx="10" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="580" y="99" text-anchor="middle" font-size="22" font-weight="700" fill="#3065ae">E 个推理引擎</text>
+<text x="580" y="130" text-anchor="middle" font-size="18" font-weight="500" fill="#163552">vLLM · vLLM-Ascend · SGLang</text>
+<rect x="772" y="64" width="360" height="86" rx="10" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="952" y="99" text-anchor="middle" font-size="22" font-weight="700" fill="#3065ae">H 类硬件</text>
+<text x="952" y="130" text-anchor="middle" font-size="18" font-weight="500" fill="#163552">英伟达 · 昇腾 · PPU 等</text>
+<path d="M208 150V171H952V150" fill="none" stroke="#3065ae" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M580 150V192" fill="none" stroke="#3065ae" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#control)"/>
+<rect x="210" y="194" width="740" height="56" rx="10" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="580" y="229" text-anchor="middle" font-size="18" font-weight="600" fill="#163552">M × H × E 组合校验　·　模型版本、精度、引擎能力、并行度与硬件拓扑</text>
+<path d="M580 250V276" fill="none" stroke="#3065ae" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#control)"/>
+</g>
+<g id="cluster-control">
+<rect x="28" y="278" width="1104" height="202" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="49" y="312" text-anchor="start" font-size="22" font-weight="700" fill="#163552">控制面 · 集群控制器</text>
+<text x="1111" y="312" text-anchor="end" font-size="17" font-weight="400" fill="#536b80">对比期望状态与实际状态，按可用资源调度实例组</text>
+<rect x="46" y="332" width="346" height="130" rx="10" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="219" y="365" text-anchor="middle" font-size="20" font-weight="700" fill="#3065ae">2.1　集群可靠性</text>
+<text x="219" y="395" text-anchor="middle" font-size="17" font-weight="400" fill="#163552">监测节点、加速卡与通信状态</text>
+<text x="219" y="420" text-anchor="middle" font-size="17" font-weight="400" fill="#163552">按故障域隔离异常实例组</text>
+<text x="219" y="445" text-anchor="middle" font-size="17" font-weight="400" fill="#163552">健康实例继续服务</text>
+<rect x="407" y="332" width="346" height="130" rx="10" fill="#d4eee7" stroke="none" stroke-width="1.4"/>
+<text x="580" y="365" text-anchor="middle" font-size="20" font-weight="700" fill="#087868">2.2　P / D 独立扩缩容</text>
+<text x="580" y="395" text-anchor="middle" font-size="17" font-weight="400" fill="#163552">P 侧跟踪输入队列与 TTFT</text>
+<text x="580" y="420" text-anchor="middle" font-size="17" font-weight="400" fill="#163552">D 侧跟踪活跃序列与 TPOT</text>
+<text x="580" y="445" text-anchor="middle" font-size="17" font-weight="400" fill="#163552">按瓶颈扩容，排空后缩容</text>
+<rect x="768" y="332" width="346" height="130" rx="10" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="941" y="365" text-anchor="middle" font-size="20" font-weight="700" fill="#ab5516">2.3　故障自愈</text>
+<text x="941" y="395" text-anchor="middle" font-size="17" font-weight="400" fill="#163552">摘除故障实例，更新 KV 目录</text>
+<text x="941" y="420" text-anchor="middle" font-size="17" font-weight="400" fill="#163552">补建实例，恢复请求或通知重试</text>
+<text x="941" y="445" text-anchor="middle" font-size="17" font-weight="400" fill="#163552">验证推理与 KV 交接后恢复路由</text>
+</g>
+<g id="control-and-feedback">
+<path d="M219 480V538" fill="none" stroke="#3065ae" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#control)"/>
+<text x="237" y="515" text-anchor="start" font-size="17" font-weight="550" fill="#3065ae">下发部署、扩缩容与重建指令</text>
+<path d="M941 540V482" fill="none" stroke="#536b80" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#feedback)"/>
+<text x="923" y="515" text-anchor="end" font-size="17" font-weight="550" fill="#536b80">上报负载、容量与健康状态</text>
+</g>
+<g id="serving">
+<rect x="28" y="540" width="1104" height="196" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="49" y="575" text-anchor="start" font-size="22" font-weight="700" fill="#163552">运行面 · 模型服务</text>
+<text x="1111" y="575" text-anchor="end" font-size="17" font-weight="400" fill="#536b80">路由器只向就绪实例分派新请求</text>
+<rect x="48" y="592" width="394" height="124" rx="10" fill="#f3f7fa" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="245" y="626" text-anchor="middle" font-size="21" font-weight="700" fill="#163552">Prefill 实例池</text>
+<text x="245" y="661" text-anchor="middle" font-size="18" font-weight="500" fill="#163552">P1、P2 处理输入请求</text>
+<text x="245" y="692" text-anchor="middle" font-size="17" font-weight="400" fill="#536b80">输入持续积压时，新增 P3 并预热</text>
+<rect x="718" y="592" width="394" height="124" rx="10" fill="#f3f7fa" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="915" y="626" text-anchor="middle" font-size="21" font-weight="700" fill="#163552">Decode 实例池</text>
+<text x="915" y="661" text-anchor="middle" font-size="18" font-weight="500" fill="#163552">摘除故障实例 D2，D1 继续生成</text>
+<text x="915" y="692" text-anchor="middle" font-size="17" font-weight="400" fill="#536b80">补建 D3，验证通过后接入路由</text>
+<text x="580" y="637" text-anchor="middle" font-size="20" font-weight="700" fill="#087868">KV 交接</text>
+<path d="M442 653H716" fill="none" stroke="#087868" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<text x="580" y="684" text-anchor="middle" font-size="17" font-weight="400" fill="#536b80">仅传输缺失的有效块</text>
+</g>
+<text x="580" y="770" text-anchor="middle" font-size="16" font-weight="400" fill="#536b80">图中模型、引擎与硬件为候选示例。实际部署仅采用通过兼容性和性能验证的组合。</text>
+</svg>
