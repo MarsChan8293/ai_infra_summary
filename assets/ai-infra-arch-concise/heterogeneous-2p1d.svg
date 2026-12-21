@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="610" viewBox="0 0 1160 610" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">异构 2P1D · 两路预填充共享一条接收链路</title>
+<desc id="desc">P1 和 P2 分别发送 4 GB 缺失 KV，经单条 200 Gb/s 的共享链路到 D。D 跨机器三和四，根据目标布局重排并分发 KV。</desc>
+<defs>
+<marker id="control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3065ae"/></marker>
+<marker id="feedback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536b80"/></marker>
+<marker id="data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087868"/></marker>
+<marker id="warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ab5516"/></marker>
+</defs>
+<rect x="0" y="0" width="1160" height="610" rx="16" fill="#f3f7fa" stroke="none" stroke-width="1.4"/>
+<text x="32" y="42" text-anchor="start" font-size="27" font-weight="700" fill="#163552">异构 2P1D · 两路预填充共享一条接收链路</text>
+<text x="32" y="72" text-anchor="start" font-size="17" font-weight="400" fill="#536b80">四台服务器，每台 8 张卡。P 侧优先使用计算型芯片，D 侧优先使用带宽型芯片。</text>
+<g id="prefill">
+<rect x="28" y="100" width="310" height="336" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="183" y="136" text-anchor="middle" font-size="21" font-weight="700" fill="#3065ae">芯片 A · 计算型</text>
+<rect x="46" y="162" width="274" height="100" rx="10" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="183" y="208" text-anchor="middle" font-size="20" font-weight="650" fill="#3065ae">P1 · 机器 1 / 8 卡</text>
+<text x="183" y="235" text-anchor="middle" font-size="16" font-weight="400" fill="#163552">请求 A 的预填充</text>
+<rect x="46" y="304" width="274" height="100" rx="10" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="183" y="350" text-anchor="middle" font-size="20" font-weight="650" fill="#3065ae">P2 · 机器 2 / 8 卡</text>
+<text x="183" y="377" text-anchor="middle" font-size="16" font-weight="400" fill="#163552">请求 B 的预填充</text>
+</g>
+<g id="ingress">
+<path d="M320 212H507V242" fill="none" stroke="#087868" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M320 354H507V324" fill="none" stroke="#087868" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<text x="414" y="198" text-anchor="middle" font-size="18" font-weight="650" fill="#087868">4 GB KV</text>
+<text x="414" y="382" text-anchor="middle" font-size="18" font-weight="650" fill="#087868">4 GB KV</text>
+<rect x="390" y="244" width="234" height="78" rx="10" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="507" y="274" text-anchor="middle" font-size="19" font-weight="700" fill="#ab5516">共享接收链路</text>
+<text x="507" y="303" text-anchor="middle" font-size="19" font-weight="600" fill="#ab5516">200 Gb/s</text>
+</g>
+<g id="decode">
+<rect x="670" y="100" width="462" height="336" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<path d="M624 283H686" fill="none" stroke="#087868" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<text x="901" y="136" text-anchor="middle" font-size="21" font-weight="700" fill="#087868">芯片 B · 带宽型</text>
+<text x="901" y="171" text-anchor="middle" font-size="19" font-weight="600" fill="#163552">1 个 D 实例 · 跨节点共 16 卡</text>
+<text x="901" y="206" text-anchor="middle" font-size="17" font-weight="400" fill="#536b80">按目标 Attention / KV 分片映射</text>
+<rect x="688" y="244" width="426" height="78" rx="10" fill="#d4eee7" stroke="none" stroke-width="1.4"/>
+<text x="901" y="279" text-anchor="middle" font-size="20" font-weight="650" fill="#087868">KV 接收与适配</text>
+<text x="901" y="306" text-anchor="middle" font-size="16" font-weight="400" fill="#163552">校验语义和精度，按需重排或转换</text>
+<path d="M901 322V342H790V359" fill="none" stroke="#536b80" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M901 342H1012V359" fill="none" stroke="#536b80" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<rect x="688" y="361" width="204" height="49" rx="10" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="790" y="392" text-anchor="middle" font-size="18" font-weight="650" fill="#163552">机器 3 / 8 卡</text>
+<rect x="910" y="361" width="204" height="49" rx="10" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="1012" y="392" text-anchor="middle" font-size="18" font-weight="650" fill="#163552">机器 4 / 8 卡</text>
+</g>
+<rect x="28" y="461" width="1104" height="92" rx="10" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="580" y="498" text-anchor="middle" font-size="19" font-weight="600" fill="#163552">两路数据全部到达的理论下界（假设同时发送）</text>
+<text x="580" y="532" text-anchor="middle" font-size="22" font-weight="700" fill="#163552">(4 GB + 4 GB) ÷ (200 Gb/s ÷ 8) = 0.32 秒</text>
+<text x="580" y="585" text-anchor="middle" font-size="16" font-weight="400" fill="#536b80">绿色箭头表示 KV 数据流。计算仅计共享链路的传输时间，未包含排队、协议、转换和分发开销。</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="650" viewBox="0 0 1160 650" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">云边协同推理 · 长输入请求如何分流</title>
+<desc id="desc">本地可完成整个请求，也可上传输入由云端预填充并回传 KV 至本地解码。允许云端处理且本地容量不足时可由云端完成整个请求。若交接失败，则在容量允许时按已确认前缀回退。</desc>
+<defs>
+<marker id="control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3065ae"/></marker>
+<marker id="feedback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536b80"/></marker>
+<marker id="data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087868"/></marker>
+<marker id="warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ab5516"/></marker>
+</defs>
+<rect x="0" y="0" width="1160" height="650" rx="16" fill="#f3f7fa" stroke="none" stroke-width="1.4"/>
+<text x="32" y="42" text-anchor="start" font-size="27" font-weight="700" fill="#163552">云边协同推理 · 长输入请求如何分流</text>
+<text x="32" y="72" text-anchor="start" font-size="17" font-weight="400" fill="#536b80">TokenBox 根据数据出域策略、本地容量、KV 兼容性与预计时延选择执行路径。</text>
+<g id="routes">
+<rect x="268" y="96" width="624" height="74" rx="10" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="580" y="129" text-anchor="middle" font-size="20" font-weight="650" fill="#163552">TokenBox 请求路由</text>
+<text x="580" y="156" text-anchor="middle" font-size="16" font-weight="400" fill="#163552">先检查策略与可用性，再比较预计首字时延</text>
+<path d="M580 170V194H202V221" fill="none" stroke="#3065ae" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#control)"/>
+<path d="M580 170V221" fill="none" stroke="#3065ae" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#control)"/>
+<path d="M580 194H958V221" fill="none" stroke="#3065ae" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#control)"/>
+<rect x="28" y="223" width="348" height="293" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="202" y="258" text-anchor="middle" font-size="20" font-weight="700" fill="#163552">本地完成</text>
+<text x="202" y="285" text-anchor="middle" font-size="16" font-weight="400" fill="#536b80">无需出域，或本地缓存收益高</text>
+<rect x="406" y="223" width="348" height="293" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="580" y="258" text-anchor="middle" font-size="20" font-weight="700" fill="#163552">云端 Prefill 服务</text>
+<text x="580" y="285" text-anchor="middle" font-size="16" font-weight="400" fill="#536b80">本地可解码，KV 回传有收益</text>
+<rect x="784" y="223" width="348" height="293" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="958" y="258" text-anchor="middle" font-size="20" font-weight="700" fill="#163552">整请求云端分流</text>
+<text x="958" y="285" text-anchor="middle" font-size="16" font-weight="400" fill="#536b80">本地容量不足且允许云端处理</text>
+<rect x="45" y="307" width="314" height="68" rx="10" fill="#d4eee7" stroke="none" stroke-width="1.4"/>
+<text x="202" y="337" text-anchor="middle" font-size="20" font-weight="650" fill="#087868">本地 Prefill</text>
+<text x="202" y="364" text-anchor="middle" font-size="16" font-weight="400" fill="#163552">复用本地有效前缀</text>
+<rect x="45" y="428" width="314" height="68" rx="10" fill="#d4eee7" stroke="none" stroke-width="1.4"/>
+<text x="202" y="458" text-anchor="middle" font-size="20" font-weight="650" fill="#087868">本地 Decode</text>
+<text x="202" y="485" text-anchor="middle" font-size="16" font-weight="400" fill="#163552">返回输出 token</text>
+<rect x="423" y="307" width="314" height="68" rx="10" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="580" y="337" text-anchor="middle" font-size="20" font-weight="650" fill="#3065ae">云端 Prefill</text>
+<text x="580" y="364" text-anchor="middle" font-size="16" font-weight="400" fill="#163552">上传输入，计算缺失前缀</text>
+<rect x="423" y="428" width="314" height="68" rx="10" fill="#d4eee7" stroke="none" stroke-width="1.4"/>
+<text x="580" y="458" text-anchor="middle" font-size="20" font-weight="650" fill="#087868">本地 Decode</text>
+<text x="580" y="485" text-anchor="middle" font-size="16" font-weight="400" fill="#163552">校验并绑定 KV，再生成</text>
+<rect x="801" y="307" width="314" height="68" rx="10" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="958" y="337" text-anchor="middle" font-size="20" font-weight="650" fill="#3065ae">云端 Prefill</text>
+<text x="958" y="364" text-anchor="middle" font-size="16" font-weight="400" fill="#163552">上传经授权的请求</text>
+<rect x="801" y="428" width="314" height="68" rx="10" fill="#dce9fa" stroke="none" stroke-width="1.4"/>
+<text x="958" y="458" text-anchor="middle" font-size="20" font-weight="650" fill="#3065ae">云端 Decode</text>
+<text x="958" y="485" text-anchor="middle" font-size="16" font-weight="400" fill="#163552">仅回传输出 token</text>
+<path d="M111 375v50" fill="none" stroke="#087868" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<text x="219" y="407" text-anchor="middle" font-size="16" font-weight="600" fill="#087868">本地 KV</text>
+<path d="M489 375v50" fill="none" stroke="#ab5516" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#warn)"/>
+<text x="597" y="407" text-anchor="middle" font-size="16" font-weight="600" fill="#ab5516">跨网回传缺失 KV</text>
+<path d="M867 375v50" fill="none" stroke="#3065ae" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#control)"/>
+<text x="975" y="407" text-anchor="middle" font-size="16" font-weight="600" fill="#3065ae">云内交接 KV</text>
+</g>
+<rect x="28" y="539" width="1104" height="84" rx="10" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="50" y="573" text-anchor="start" font-size="19" font-weight="700" fill="#ab5516">交接失败时</text>
+<text x="50" y="603" text-anchor="start" font-size="17" font-weight="450" fill="#163552">丢弃不完整的 KV 块。若本地可承担剩余计算，则从有效前缀补算，否则按协议返回可重试结果。</text>
+</svg>

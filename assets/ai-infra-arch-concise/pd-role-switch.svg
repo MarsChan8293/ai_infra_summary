@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="606" viewBox="0 0 1160 606" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">固定资源池中的 P/D 角色切换</title>
+<desc id="desc">初始两个 Prefill 和两个 Decode。长输入积压时把单元 3 从 D 转为 P，长输出积压时把单元 2 从 P 转为 D。执行前先检查剩余容量，再排空、切换并验证。</desc>
+<defs>
+<marker id="control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3065ae"/></marker>
+<marker id="feedback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536b80"/></marker>
+<marker id="data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087868"/></marker>
+<marker id="warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ab5516"/></marker>
+</defs>
+<rect x="0" y="0" width="1160" height="606" rx="16" fill="#f3f7fa" stroke="none" stroke-width="1.4"/>
+<text x="32" y="42" text-anchor="start" font-size="27" font-weight="700" fill="#163552">固定资源池中的 P/D 角色切换</text>
+<text x="32" y="72" text-anchor="start" font-size="17" font-weight="400" fill="#536b80">以四个等规格资源单元为例。每个单元承载一个实例，两种调整均从 2P2D 出发。</text>
+<g id="baseline">
+<rect x="28" y="188" width="382" height="154" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="219" y="219" text-anchor="middle" font-size="20" font-weight="700" fill="#163552">均衡负载 · 2P2D</text>
+<rect x="42" y="236" width="84" height="53" rx="8" fill="#dce9fa" stroke="none" stroke-width="2.5"/>
+<text x="84" y="270" text-anchor="middle" font-size="19" font-weight="700" fill="#3065ae">1 · P</text>
+<rect x="132" y="236" width="84" height="53" rx="8" fill="#dce9fa" stroke="none" stroke-width="2.5"/>
+<text x="174" y="270" text-anchor="middle" font-size="19" font-weight="700" fill="#3065ae">2 · P</text>
+<rect x="222" y="236" width="84" height="53" rx="8" fill="#d4eee7" stroke="none" stroke-width="2.5"/>
+<text x="264" y="270" text-anchor="middle" font-size="19" font-weight="700" fill="#087868">3 · D</text>
+<rect x="312" y="236" width="84" height="53" rx="8" fill="#d4eee7" stroke="none" stroke-width="2.5"/>
+<text x="354" y="270" text-anchor="middle" font-size="19" font-weight="700" fill="#087868">4 · D</text>
+<text x="219" y="320" text-anchor="middle" font-size="16" font-weight="500" fill="#536b80">单元 1、2 预填充，单元 3、4 解码</text>
+</g>
+<g id="choices">
+<rect x="672" y="100" width="460" height="154" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="902" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="#163552">长输入积压 · 3P1D</text>
+<rect x="686" y="148" width="103.5" height="53" rx="8" fill="#dce9fa" stroke="none" stroke-width="2.5"/>
+<text x="737.75" y="182" text-anchor="middle" font-size="19" font-weight="700" fill="#3065ae">1 · P</text>
+<rect x="795.5" y="148" width="103.5" height="53" rx="8" fill="#dce9fa" stroke="none" stroke-width="2.5"/>
+<text x="847.25" y="182" text-anchor="middle" font-size="19" font-weight="700" fill="#3065ae">2 · P</text>
+<rect x="905" y="148" width="103.5" height="53" rx="8" fill="#dce9fa" stroke="#ab5516" stroke-width="2.5"/>
+<text x="956.75" y="182" text-anchor="middle" font-size="19" font-weight="700" fill="#3065ae">3 · P</text>
+<rect x="1014.5" y="148" width="103.5" height="53" rx="8" fill="#d4eee7" stroke="none" stroke-width="2.5"/>
+<text x="1066.25" y="182" text-anchor="middle" font-size="19" font-weight="700" fill="#087868">4 · D</text>
+<text x="902" y="232" text-anchor="middle" font-size="16" font-weight="500" fill="#536b80">单元 3 从 D 转为 P，单元 4 继续解码</text>
+<rect x="672" y="278" width="460" height="154" rx="12" fill="#ffffff" stroke="#bdcbd8" stroke-width="1.4"/>
+<text x="902" y="309" text-anchor="middle" font-size="20" font-weight="700" fill="#163552">长输出积压 · 1P3D</text>
+<rect x="686" y="326" width="103.5" height="53" rx="8" fill="#dce9fa" stroke="none" stroke-width="2.5"/>
+<text x="737.75" y="360" text-anchor="middle" font-size="19" font-weight="700" fill="#3065ae">1 · P</text>
+<rect x="795.5" y="326" width="103.5" height="53" rx="8" fill="#d4eee7" stroke="#ab5516" stroke-width="2.5"/>
+<text x="847.25" y="360" text-anchor="middle" font-size="19" font-weight="700" fill="#087868">2 · D</text>
+<rect x="905" y="326" width="103.5" height="53" rx="8" fill="#d4eee7" stroke="none" stroke-width="2.5"/>
+<text x="956.75" y="360" text-anchor="middle" font-size="19" font-weight="700" fill="#087868">3 · D</text>
+<rect x="1014.5" y="326" width="103.5" height="53" rx="8" fill="#d4eee7" stroke="none" stroke-width="2.5"/>
+<text x="1066.25" y="360" text-anchor="middle" font-size="19" font-weight="700" fill="#087868">4 · D</text>
+<text x="902" y="410" text-anchor="middle" font-size="16" font-weight="500" fill="#536b80">单元 2 从 P 转为 D，单元 1 继续预填充</text>
+<path d="M410 265H440V177H668" fill="none" stroke="#3065ae" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#control)"/>
+<path d="M440 265V355H668" fill="none" stroke="#087868" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<text x="554" y="163" text-anchor="middle" font-size="17" font-weight="600" fill="#3065ae">P 队列持续增长</text>
+<text x="554" y="340" text-anchor="middle" font-size="17" font-weight="600" fill="#087868">D 侧 TPOT 超标</text>
+<text x="544" y="247" text-anchor="middle" font-size="16" font-weight="400" fill="#536b80">先验证剩余容量</text>
+<text x="544" y="273" text-anchor="middle" font-size="16" font-weight="400" fill="#536b80">再确定切换方向</text>
+</g>
+<g id="lifecycle">
+<rect x="28" y="467" width="258" height="56" rx="10" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="157" y="502" text-anchor="middle" font-size="18" font-weight="650" fill="#163552">暂停分派</text>
+<path d="M286 495h22" fill="none" stroke="#536b80" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<rect x="310" y="467" width="258" height="56" rx="10" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="439" y="502" text-anchor="middle" font-size="18" font-weight="650" fill="#163552">排空请求与交接 KV</text>
+<path d="M568 495h22" fill="none" stroke="#536b80" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<rect x="592" y="467" width="258" height="56" rx="10" fill="#fae6d4" stroke="none" stroke-width="1.4"/>
+<text x="721" y="502" text-anchor="middle" font-size="18" font-weight="650" fill="#ab5516">切换角色或重建</text>
+<path d="M850 495h22" fill="none" stroke="#536b80" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<rect x="874" y="467" width="258" height="56" rx="10" fill="#e2e9ef" stroke="none" stroke-width="1.4"/>
+<text x="1003" y="502" text-anchor="middle" font-size="18" font-weight="650" fill="#163552">预热验证后接流量</text>
+</g>
+<text x="29" y="563" text-anchor="start" font-size="16" font-weight="400" fill="#536b80">蓝色 P 表示预填充，绿色 D 表示解码，橙框标出变更的单元。</text>
+<text x="29" y="587" text-anchor="start" font-size="16" font-weight="400" fill="#536b80">当负载恢复且满足冷却条件时，可按相同步骤回到 2P2D。角色切换方式取决于引擎及并行拓扑。</text>
+</svg>

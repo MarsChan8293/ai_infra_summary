@@ -6,6 +6,8 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 
 ### 推理基础设施总体架构
 
+**[阅读架构精简版（6 章，18 张图）](docs/ai-infra-arch-concise.md)** · [PD 角色切换](assets/ai-infra-arch-concise/pd-role-switch.svg) · [云边协同](assets/ai-infra-arch-concise/cloud-edge-prefill.svg) · [异构 2P1D](assets/ai-infra-arch-concise/heterogeneous-2p1d.svg)
+
 **[阅读完整架构：模型路由、分布式推理、KVCache、边缘推理、异构协同与 RSI](docs/AI_Infra_Arch.md)** · [总体架构 SVG](assets/ai-infra-arch/architecture-overview.svg) · [分布式推理框架 SVG](assets/ai-infra-arch/infra-02.svg)
 
 ### 昇腾950PR × 128台视频生成集群：MiniMax H3 与 MAGI-2 独立部署方案（2026-12-18）
