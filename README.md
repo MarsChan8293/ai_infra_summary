@@ -17,6 +17,12 @@ AI 推理基础设施的技术构想、架构评估与可实施方案总结。
 - [H3 组网图](assets/ascend-950pr-video-inference/h3-topology.svg) · [MAGI-2 组网图](assets/ascend-950pr-video-inference/magi-topology.svg) · [统一控制面](assets/ascend-950pr-video-inference/control-plane.svg) · [H3 benchmark CSV](assets/ascend-950pr-video-inference/h3-benchmark.csv)。
 - 8×84GB/台、1024卡为规划假设；H3公开数据与集群产能推算分离；MAGI-2正式版权重/适配未确认，跨机配置仅为容量规划。共享资源初始64/32/16/16台，按真实负载调整。
 
+### HCS ModelArts 与 MindIE-Motor（2026-12-25）
+
+**[功能重叠、三种接入方案与 4P2D 验证清单](docs/hcs-modelarts-mindie-motor.md)** · [职责与数据路径图](assets/hcs-modelarts-mindie-motor/architecture.svg)
+
+- 区分 HCS 已公开的 PD 分离与现场待核实的 KV 亲和、角色伸缩和故障恢复能力。
+
 ### GPUWorks：轻量异构推理管理平台调研与三方选型（2026-12-17）
 
 **[阅读完整历史需求映射、M×H×E、单机 KV、PD 调度、MCP 与产品建议](docs/gpuworks-inference-platform-research-2026-12-17.md)**
